@@ -1,6 +1,12 @@
 /* ==========================================================================
    SHEHRYAR AHMAD KHALIL — PORTFOLIO ENGINE
+   Powered by Motion (Framer Motion JS Runtime) + Lenis Smooth Scroll
    ========================================================================== */
+
+import { animate, scroll, inView } from 'https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm';
+
+let lenisInstance = null;
+let projectScrollCleanups = [];
 
 const PROJECTS = [
   {
@@ -341,7 +347,7 @@ const CERTIFICATIONS = [
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAboutWordReveal();
+  initLenisSmoothScroll();
   renderProjects('all');
   initProjectFilters();
   initBentoInteractions();
@@ -351,34 +357,94 @@ document.addEventListener('DOMContentLoaded', () => {
   initModalEvents();
   initContactForm();
   initLiveClock();
-  initScrollEffects();
-  initScrollReveals();
+  initMotionScrollEffects();
+  initMotionReveals();
   initCursorGlow();
-  initHeroParallax();
 });
 
 /* ==========================================================================
-   SCROLL PROGRESS, STICKY HEADER, ACTIVE NAV & PARALLAX MARQUEE
+   LENIS SMOOTH SCROLL (AWWWARDS-GRADE INERTIA)
    ========================================================================== */
 
-function initScrollEffects() {
+function initLenisSmoothScroll() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || typeof window.Lenis === 'undefined') return;
+
+  lenisInstance = new window.Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+    touchMultiplier: 1.5
+  });
+
+  function raf(time) {
+    lenisInstance.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Smooth anchor scrolling synced with Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        lenisInstance.scrollTo(targetEl, { offset: -64, duration: 1.2 });
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   MOTION (FRAMER MOTION) SCROLL-LINKED EFFECTS
+   ========================================================================== */
+
+function initMotionScrollEffects() {
   const progressBar = document.getElementById('scrollProgress');
   const header = document.getElementById('siteHeader');
   const marquee = document.getElementById('projectsMarquee');
+  const portrait = document.querySelector('.hero-portrait-sharp');
+  const watermark = document.querySelector('.hero-watermark');
   const navLinks = document.querySelectorAll('.mini-nav a');
   const sections = ['about', 'capabilities', 'projects', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  // Hardware-accelerated Motion scroll-linked top progress bar
+  if (progressBar) {
+    scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
+  }
+
+  // Motion scroll-linked Hero depth parallax
+  const heroSec = document.getElementById('top');
+  if (heroSec && portrait) {
+    scroll(
+      animate(portrait, { y: [0, 90], scale: [1, 1.04] }, { ease: 'linear' }),
+      { target: heroSec, offset: ['start start', 'end start'] }
+    );
+  }
+  if (heroSec && watermark) {
+    scroll(
+      animate(watermark, { y: [0, -64] }, { ease: 'linear' }),
+      { target: heroSec, offset: ['start start', 'end start'] }
+    );
+  }
+
+  // Motion scroll-linked horizontal marquee in Projects
+  const projSec = document.getElementById('projects');
+  if (projSec && marquee) {
+    scroll(
+      animate(marquee, { x: [180, -320] }, { ease: 'linear' }),
+      { target: projSec, offset: ['start end', 'end start'] }
+    );
+  }
+
+  // Header glassmorphism + Active 2x2 nav highlight
   const onScroll = () => {
     const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-
-    if (progressBar) {
-      progressBar.style.transform = `scaleX(${progress})`;
-    }
-
     if (header) {
       header.classList.toggle('scrolled', scrollTop > 40);
     }
@@ -393,17 +459,6 @@ function initScrollEffects() {
     navLinks.forEach((a) => {
       a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
     });
-
-    updateAboutWordReveal();
-
-    if (marquee) {
-      const projSec = document.getElementById('projects');
-      if (projSec) {
-        const rect = projSec.getBoundingClientRect();
-        const offset = Math.max(-420, Math.min(320, rect.top * 0.22));
-        marquee.style.transform = `translate3d(${offset}px, 0, 0)`;
-      }
-    }
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -411,45 +466,46 @@ function initScrollEffects() {
 }
 
 /* ==========================================================================
-   ABOUT MANIFESTO — SCROLL-LINKED WORD-BY-WORD ILLUMINATION
+   MOTION SCROLL-LINKED PROJECT CARDS (ONLY MOVE WHILE SCROLLING)
    ========================================================================== */
 
-let revealWords = [];
-
-function initAboutWordReveal() {
-  const container = document.getElementById('aboutManifesto');
-  if (!container) return;
-
-  const text = container.dataset.text || container.textContent.trim();
-  container.innerHTML = '';
-
-  revealWords = text.split(/\s+/).map((word) => {
-    const span = document.createElement('span');
-    span.className = 'reveal-word';
-    span.textContent = word;
-    container.appendChild(span);
-    return span;
+function bindProjectScrollAnimations() {
+  // Clean up previous scroll listeners on re-filter
+  projectScrollCleanups.forEach((stop) => {
+    if (typeof stop === 'function') stop();
   });
-}
+  projectScrollCleanups = [];
 
-function updateAboutWordReveal() {
-  const section = document.getElementById('about');
-  if (!section || !revealWords.length) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
 
-  const rect = section.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const start = vh * 0.88;
-  const end = vh * 0.16;
-  const ratio = Math.min(Math.max((start - rect.top) / (start - end), 0), 1);
-  const litCount = Math.floor(ratio * (revealWords.length + 2));
+  const rows = document.querySelectorAll('#projectsZigzag .project-row');
+  rows.forEach((row) => {
+    const card = row.querySelector('.project-item');
+    if (!card) return;
 
-  revealWords.forEach((span, idx) => {
-    const isLit = idx < litCount;
-    if (isLit) {
-      span.classList.add(span.dataset.accent === 'white' ? 'lit-white' : 'lit');
-    } else {
-      span.classList.remove('lit', 'lit-white');
-    }
+    const isRight = row.classList.contains('align-right');
+    const startX = isRight ? 36 : -36;
+
+    // Directly bound to scroll progress: moves ONLY while scrolling
+    const cancel = scroll(
+      animate(
+        card,
+        {
+          y: [56, 0, -24],
+          x: [startX, 0, isRight ? -8 : 8],
+          scale: [0.94, 1, 0.985],
+          opacity: [0.25, 1, 0.92]
+        },
+        { ease: 'linear' }
+      ),
+      {
+        target: row,
+        offset: ['start 96%', 'center 52%', 'end 10%']
+      }
+    );
+
+    projectScrollCleanups.push(cancel);
   });
 }
 
@@ -473,7 +529,7 @@ function renderProjects(filterKey) {
       const topStack = proj.stack.slice(0, 3).map((s) => `<span class="stage-pill">${s}</span>`).join('');
 
       return `
-        <div class="project-row ${alignClass} reveal-up">
+        <div class="project-row ${alignClass}">
           <article class="project-item" data-project-id="${proj.id}">
             <div class="project-index-label">
               <span>${proj.index}</span>
@@ -511,7 +567,7 @@ function renderProjects(filterKey) {
     });
   });
 
-  observeRevealElements(container.querySelectorAll('.reveal-up'));
+  bindProjectScrollAnimations();
 }
 
 function initProjectFilters() {
@@ -716,6 +772,11 @@ function openProjectModal(projectId) {
 
   backdrop.classList.add('open');
   document.body.style.overflow = 'hidden';
+  if (lenisInstance) lenisInstance.stop();
+  const dialog = backdrop.querySelector('.project-dialog');
+  if (dialog) {
+    animate(dialog, { opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, { duration: 0.35, easing: [0.22, 1, 0.36, 1] });
+  }
 }
 
 function closeProjectModal() {
@@ -723,6 +784,7 @@ function closeProjectModal() {
   if (!backdrop) return;
   backdrop.classList.remove('open');
   document.body.style.overflow = '';
+  if (lenisInstance) lenisInstance.start();
 }
 
 function initModalEvents() {
@@ -751,15 +813,21 @@ function initCommandPalette() {
   const openCmd = () => {
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (lenisInstance) lenisInstance.stop();
     input.value = '';
     cmdSelectedIndex = 0;
     renderCmdResults('');
+    const dialog = backdrop.querySelector('.cmd-dialog');
+    if (dialog) {
+      animate(dialog, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, { duration: 0.28, easing: [0.22, 1, 0.36, 1] });
+    }
     setTimeout(() => input.focus(), 50);
   };
 
   const closeCmd = () => {
     backdrop.classList.remove('open');
     document.body.style.overflow = '';
+    if (lenisInstance) lenisInstance.start();
   };
 
   if (trigger) trigger.addEventListener('click', openCmd);
@@ -916,38 +984,35 @@ function initLiveClock() {
 }
 
 /* ==========================================================================
-   SMOOTH SCROLL-REVEAL OBSERVER
+   MOTION IN-VIEW REVEALS FOR NON-PROJECT SECTIONS
    ========================================================================== */
 
-let revealObserver = null;
-
-function initScrollReveals() {
-  const staticTargets = document.querySelectorAll(
-    '.service-card, .bento-card, .faq-item, .spotlight-card, .deepdive-row, .section-header-grid'
+function initMotionReveals() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll(
+    '.service-card, .bento-card, .faq-item, .spotlight-card, .deepdive-row, .section-header-grid, .about-headline, .about-lead, .about-stats-row'
   );
-  staticTargets.forEach((el, i) => {
+
+  if (prefersReduced) {
+    targets.forEach((el) => el.classList.add('in-view'));
+    return;
+  }
+
+  targets.forEach((el, i) => {
     el.classList.add('reveal-up');
-    el.style.transitionDelay = `${(i % 4) * 55}ms`;
+    inView(
+      el,
+      () => {
+        animate(
+          el,
+          { opacity: [0, 1], y: [28, 0], scale: [0.985, 1] },
+          { duration: 0.65, delay: (i % 4) * 0.06, easing: [0.22, 1, 0.36, 1] }
+        );
+        el.classList.add('in-view');
+      },
+      { margin: '0px 0px -60px 0px' }
+    );
   });
-
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-  );
-
-  observeRevealElements(document.querySelectorAll('.reveal-up'));
-}
-
-function observeRevealElements(nodes) {
-  if (!revealObserver || !nodes) return;
-  nodes.forEach((n) => revealObserver.observe(n));
 }
 
 /* ==========================================================================
@@ -985,25 +1050,4 @@ function initCursorGlow() {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-}
-
-/* ==========================================================================
-   SUBTLE HERO PORTRAIT & WATERMARK SCROLL PARALLAX
-   ========================================================================== */
-
-function initHeroParallax() {
-  const portrait = document.querySelector('.hero-portrait-sharp');
-  const watermark = document.querySelector('.hero-watermark');
-  if (!portrait && !watermark) return;
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      const y = window.scrollY;
-      if (y > window.innerHeight * 1.2) return;
-      if (portrait) portrait.style.transform = `translate3d(0, ${y * 0.12}px, 0)`;
-      if (watermark) watermark.style.transform = `translate3d(0, ${y * -0.08}px, 0)`;
-    },
-    { passive: true }
-  );
 }
