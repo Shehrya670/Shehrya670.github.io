@@ -1,12 +1,13 @@
 /* ==========================================================================
    SHEHRYAR AHMAD KHALIL — PORTFOLIO ENGINE
-   Powered by Motion (Framer Motion JS Runtime) + Lenis Smooth Scroll
+   Powered by Motion (Framer Motion JS Runtime v11) + Lenis Smooth Scroll
    ========================================================================== */
 
 import { animate, scroll, inView } from 'https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm';
 
 let lenisInstance = null;
 let projectScrollCleanups = [];
+let lastMobileState = window.innerWidth <= 860;
 
 const PROJECTS = [
   {
@@ -348,6 +349,7 @@ const CERTIFICATIONS = [
 
 document.addEventListener('DOMContentLoaded', () => {
   initLenisSmoothScroll();
+  initMobileDrawer();
   renderProjects('all');
   initProjectFilters();
   initBentoInteractions();
@@ -360,31 +362,56 @@ document.addEventListener('DOMContentLoaded', () => {
   initMotionScrollEffects();
   initMotionReveals();
   initCursorGlow();
+
+  // Re-bind project scroll direction cleanly if viewport crosses mobile breakpoint
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nowMobile = window.innerWidth <= 860;
+      if (nowMobile !== lastMobileState) {
+        lastMobileState = nowMobile;
+        bindProjectScrollAnimations();
+      }
+      if (lenisInstance) lenisInstance.resize();
+    }, 180);
+  });
 });
 
 /* ==========================================================================
-   LENIS SMOOTH SCROLL (AWWWARDS-GRADE INERTIA)
+   LENIS SMOOTH SCROLL (DESKTOP WHEEL INERTIA, NATIVE MOMENTUM ON TOUCH)
    ========================================================================== */
+
+function scrollToSection(targetEl) {
+  if (!targetEl) return;
+  if (lenisInstance) {
+    lenisInstance.scrollTo(targetEl, { offset: -64, duration: 1.1 });
+  } else {
+    const top = targetEl.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
 
 function initLenisSmoothScroll() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || typeof window.Lenis === 'undefined') return;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-  lenisInstance = new window.Lenis({
-    duration: 1.15,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    wheelMultiplier: 0.95,
-    touchMultiplier: 1.5
-  });
+  if (!prefersReduced && isFinePointer && typeof window.Lenis !== 'undefined') {
+    lenisInstance = new window.Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95
+    });
 
-  function raf(time) {
-    lenisInstance.raf(time);
+    function raf(time) {
+      lenisInstance.raf(time);
+      requestAnimationFrame(raf);
+    }
     requestAnimationFrame(raf);
   }
-  requestAnimationFrame(raf);
 
-  // Smooth anchor scrolling synced with Lenis
+  // Smooth anchor scrolling across both desktop (Lenis) and mobile (native smooth)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
@@ -392,17 +419,65 @@ function initLenisSmoothScroll() {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        lenisInstance.scrollTo(targetEl, { offset: -64, duration: 1.2 });
+        scrollToSection(targetEl);
       }
     });
   });
 }
 
 /* ==========================================================================
-   MOTION (FRAMER MOTION) SCROLL-LINKED EFFECTS
+   MOBILE NAVIGATION DRAWER
+   ========================================================================== */
+
+function initMobileDrawer() {
+  const openBtn = document.getElementById('mobileMenuBtn');
+  const closeBtn = document.getElementById('mobileDrawerClose');
+  const backdrop = document.getElementById('mobileDrawer');
+  if (!openBtn || !backdrop) return;
+
+  const openDrawer = () => {
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    if (lenisInstance) lenisInstance.stop();
+  };
+
+  const closeDrawer = () => {
+    if (!backdrop.classList.contains('open')) return;
+    openBtn.focus({ preventScroll: true });
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (lenisInstance) lenisInstance.start();
+  };
+
+  openBtn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeDrawer();
+  });
+
+  backdrop.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeDrawer();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+}
+
+/* ==========================================================================
+   MOTION (FRAMER MOTION v11) SCROLL-LINKED EFFECTS
    ========================================================================== */
 
 function initMotionScrollEffects() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progressBar = document.getElementById('scrollProgress');
   const header = document.getElementById('siteHeader');
   const marquee = document.getElementById('projectsMarquee');
@@ -413,40 +488,43 @@ function initMotionScrollEffects() {
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  // Hardware-accelerated Motion scroll-linked top progress bar
+  // Scroll-linked top mint progress bar
   if (progressBar) {
     scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
   }
 
-  // Motion scroll-linked Hero depth parallax
-  const heroSec = document.getElementById('top');
-  if (heroSec && portrait) {
-    scroll(
-      animate(portrait, { y: [0, 90], scale: [1, 1.04] }, { ease: 'linear' }),
-      { target: heroSec, offset: ['start start', 'end start'] }
-    );
-  }
-  if (heroSec && watermark) {
-    scroll(
-      animate(watermark, { y: [0, -64] }, { ease: 'linear' }),
-      { target: heroSec, offset: ['start start', 'end start'] }
-    );
+  if (!prefersReduced) {
+    const heroSec = document.getElementById('top');
+    const isMobile = window.innerWidth <= 860;
+
+    if (heroSec && portrait) {
+      scroll(
+        animate(portrait, { y: [0, isMobile ? 42 : 84], scale: [1, 1.03] }, { ease: 'linear' }),
+        { target: heroSec, offset: ['start start', 'end start'] }
+      );
+    }
+
+    if (heroSec && watermark) {
+      scroll(
+        animate(watermark, { y: [0, isMobile ? -28 : -60] }, { ease: 'linear' }),
+        { target: heroSec, offset: ['start start', 'end start'] }
+      );
+    }
+
+    const projSec = document.getElementById('projects');
+    if (projSec && marquee) {
+      scroll(
+        animate(marquee, { x: [140, -280] }, { ease: 'linear' }),
+        { target: projSec, offset: ['start end', 'end start'] }
+      );
+    }
   }
 
-  // Motion scroll-linked horizontal marquee in Projects
-  const projSec = document.getElementById('projects');
-  if (projSec && marquee) {
-    scroll(
-      animate(marquee, { x: [180, -320] }, { ease: 'linear' }),
-      { target: projSec, offset: ['start end', 'end start'] }
-    );
-  }
-
-  // Header glassmorphism + Active 2x2 nav highlight
+  // Header glassmorphism + active nav highlight
   const onScroll = () => {
     const scrollTop = window.scrollY;
     if (header) {
-      header.classList.toggle('scrolled', scrollTop > 40);
+      header.classList.toggle('scrolled', scrollTop > 36);
     }
 
     let activeId = '';
@@ -466,42 +544,55 @@ function initMotionScrollEffects() {
 }
 
 /* ==========================================================================
-   MOTION SCROLL-LINKED PROJECT CARDS (ONLY MOVE WHILE SCROLLING)
+   MOTION SCROLL-LINKED PROJECT CARDS (STRICTLY ONLY MOVE WHILE SCROLLING)
+   Clean 2-point scroll scrub: enters smoothly, locks cleanly at 100% visibility
    ========================================================================== */
 
 function bindProjectScrollAnimations() {
-  // Clean up previous scroll listeners on re-filter
   projectScrollCleanups.forEach((stop) => {
     if (typeof stop === 'function') stop();
   });
   projectScrollCleanups = [];
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
   const rows = document.querySelectorAll('#projectsZigzag .project-row');
+
+  if (prefersReduced) {
+    rows.forEach((row) => {
+      const card = row.querySelector('.project-item');
+      if (card) {
+        card.style.opacity = '1';
+        card.style.transform = 'none';
+      }
+    });
+    return;
+  }
+
+  const isMobile = window.innerWidth <= 860;
+
   rows.forEach((row) => {
     const card = row.querySelector('.project-item');
     if (!card) return;
 
     const isRight = row.classList.contains('align-right');
-    const startX = isRight ? 36 : -36;
+    const startX = isMobile ? 0 : isRight ? 30 : -30;
+    const startY = isMobile ? 38 : 60;
 
-    // Directly bound to scroll progress: moves ONLY while scrolling
+    // 2-point scroll scrub: moves ONLY while scrolling, locks completely crisp in reading zone
     const cancel = scroll(
       animate(
         card,
         {
-          y: [56, 0, -24],
-          x: [startX, 0, isRight ? -8 : 8],
-          scale: [0.94, 1, 0.985],
-          opacity: [0.25, 1, 0.92]
+          y: [startY, 0],
+          x: [startX, 0],
+          scale: [isMobile ? 0.96 : 0.94, 1],
+          opacity: [0.22, 1]
         },
         { ease: 'linear' }
       ),
       {
         target: row,
-        offset: ['start 96%', 'center 52%', 'end 10%']
+        offset: ['start 96%', 'start 48%']
       }
     );
 
@@ -525,7 +616,6 @@ function renderProjects(filterKey) {
       const hasLive = Boolean(proj.liveUrl);
       const primaryUrl = hasLive ? proj.liveUrl : proj.githubUrl;
       const primaryLabel = hasLive ? 'LIVE ↗' : 'GITHUB ↗';
-
       const topStack = proj.stack.slice(0, 3).map((s) => `<span class="stage-pill">${s}</span>`).join('');
 
       return `
@@ -568,6 +658,9 @@ function renderProjects(filterKey) {
   });
 
   bindProjectScrollAnimations();
+  if (lenisInstance) {
+    requestAnimationFrame(() => lenisInstance.resize());
+  }
 }
 
 function initProjectFilters() {
@@ -617,6 +710,9 @@ function initBentoInteractions() {
     } else if (data.bullets) {
       bodyEl.innerHTML = `<ul class="plus-list">${data.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`;
     }
+
+    animate(bodyEl, { opacity: [0, 1], y: [10, 0] }, { duration: 0.35, ease: [0.22, 1, 0.36, 1] });
+    if (lenisInstance) requestAnimationFrame(() => lenisInstance.resize());
   };
 
   renderTrack('experience');
@@ -641,23 +737,20 @@ function initBentoInteractions() {
         (d, idx) => `
         <div class="chart-col">
           <div class="chart-bars-pair">
-            <div class="chart-bar bar-white" style="height:${d.core}%; transition-delay:${idx * 70}ms;" title="${d.label} Core Depth: ${d.core}%"></div>
-            <div class="chart-bar bar-mint" style="height:${d.surface}%; transition-delay:${idx * 70 + 90}ms;" title="${d.label} Deployment/Pipeline: ${d.surface}%"></div>
+            <div class="chart-bar bar-white" style="height:${d.core}%; transition-delay:${idx * 65}ms;" title="${d.label} Core Depth: ${d.core}%"></div>
+            <div class="chart-bar bar-mint" style="height:${d.surface}%; transition-delay:${idx * 65 + 85}ms;" title="${d.label} Deployment/Pipeline: ${d.surface}%"></div>
           </div>
           <div class="chart-col-label">${d.label}</div>
         </div>`
       ).join('');
 
-      const barObs = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            chartBox.classList.add('bars-visible');
-            barObs.unobserve(chartBox);
-          }
+      inView(
+        chartBox,
+        () => {
+          chartBox.classList.add('bars-visible');
         },
-        { threshold: 0.25 }
+        { amount: 0.25 }
       );
-      barObs.observe(chartBox);
     }
   }
 
@@ -687,7 +780,9 @@ function initBentoInteractions() {
       } else {
         chartView.style.display = 'none';
         certsView.style.display = 'flex';
+        animate(certsView, { opacity: [0, 1], y: [10, 0] }, { duration: 0.32, ease: [0.22, 1, 0.36, 1] });
       }
+      if (lenisInstance) requestAnimationFrame(() => lenisInstance.resize());
     });
   });
 }
@@ -715,6 +810,7 @@ function initFaqAccordion() {
         panel.style.maxHeight = `${panel.scrollHeight}px`;
         icon.textContent = '−';
       }
+      if (lenisInstance) setTimeout(() => lenisInstance.resize(), 360);
     });
   });
 
@@ -775,13 +871,14 @@ function openProjectModal(projectId) {
   if (lenisInstance) lenisInstance.stop();
   const dialog = backdrop.querySelector('.project-dialog');
   if (dialog) {
-    animate(dialog, { opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, { duration: 0.35, easing: [0.22, 1, 0.36, 1] });
+    dialog.scrollTop = 0;
+    animate(dialog, { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] }, { duration: 0.34, ease: [0.22, 1, 0.36, 1] });
   }
 }
 
 function closeProjectModal() {
   const backdrop = document.getElementById('projectModalBackdrop');
-  if (!backdrop) return;
+  if (!backdrop || !backdrop.classList.contains('open')) return;
   backdrop.classList.remove('open');
   document.body.style.overflow = '';
   if (lenisInstance) lenisInstance.start();
@@ -819,12 +916,13 @@ function initCommandPalette() {
     renderCmdResults('');
     const dialog = backdrop.querySelector('.cmd-dialog');
     if (dialog) {
-      animate(dialog, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, { duration: 0.28, easing: [0.22, 1, 0.36, 1] });
+      animate(dialog, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, { duration: 0.28, ease: [0.22, 1, 0.36, 1] });
     }
-    setTimeout(() => input.focus(), 50);
+    setTimeout(() => input.focus(), 60);
   };
 
   const closeCmd = () => {
+    if (!backdrop.classList.contains('open')) return;
     backdrop.classList.remove('open');
     document.body.style.overflow = '';
     if (lenisInstance) lenisInstance.start();
@@ -984,43 +1082,47 @@ function initLiveClock() {
 }
 
 /* ==========================================================================
-   MOTION IN-VIEW REVEALS FOR NON-PROJECT SECTIONS
+   MOTION IN-VIEW REVEALS (EXCLUSIVELY OWNED BY MOTION — ZERO CSS FIGHTING)
    ========================================================================== */
 
 function initMotionReveals() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
   const targets = document.querySelectorAll(
-    '.service-card, .bento-card, .faq-item, .spotlight-card, .deepdive-row, .section-header-grid, .about-headline, .about-lead, .about-stats-row'
+    '.about-headline, .about-lead, .about-stats-row, .about-cta-wrap, .section-header-grid, .service-card, .bento-card, .faq-item, .spotlight-card, .deepdive-row'
   );
 
-  if (prefersReduced) {
-    targets.forEach((el) => el.classList.add('in-view'));
-    return;
-  }
-
   targets.forEach((el, i) => {
-    el.classList.add('reveal-up');
+    // Only hide initially if below the fold so nothing above-the-fold ever flashes
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.95) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+    }
+
     inView(
       el,
       () => {
         animate(
           el,
-          { opacity: [0, 1], y: [28, 0], scale: [0.985, 1] },
-          { duration: 0.65, delay: (i % 4) * 0.06, easing: [0.22, 1, 0.36, 1] }
+          { opacity: [parseFloat(getComputedStyle(el).opacity) || 0, 1], y: [24, 0] },
+          { duration: 0.62, delay: (i % 3) * 0.055, ease: [0.22, 1, 0.36, 1] }
         );
-        el.classList.add('in-view');
       },
-      { margin: '0px 0px -60px 0px' }
+      { amount: 0.14 }
     );
   });
 }
 
 /* ==========================================================================
-   INTERACTIVE CURSOR SPOTLIGHT GLOW
+   INTERACTIVE CURSOR SPOTLIGHT GLOW (DESKTOP FINE POINTER ONLY)
    ========================================================================== */
 
 function initCursorGlow() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const glow = document.createElement('div');
   glow.className = 'cursor-glow';
   glow.setAttribute('aria-hidden', 'true');
