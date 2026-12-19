@@ -780,19 +780,41 @@ img {
 
 .hero-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 6.7vw, 5.75rem);
+  font-size: clamp(2.1rem, 5.4vw, 4.75rem);
   font-weight: 700;
-  line-height: 0.94;
-  letter-spacing: -0.038em;
+  line-height: 0.96;
+  letter-spacing: -0.036em;
   text-transform: uppercase;
   color: var(--mint);
+  text-shadow: 0 4px 28px rgba(8, 22, 19, 0.55);
+}
+
+.hero-meet {
+  color: var(--white);
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.95vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
+  margin-top: 14px;
+  text-shadow: 0 2px 16px rgba(8, 22, 19, 0.8);
+  animation: heroFadeUp 0.72s var(--ease) 0.16s both;
+}
+
+.hero-role-sep {
+  color: var(--mint);
+  font-weight: 700;
+  margin-inline: 8px;
 }
 
 .hero-divider {
   width: 100%;
   height: 1px;
   background: rgba(255, 255, 255, 0.42);
-  margin-block: 22px 24px;
+  margin-block: 20px 22px;
   transform-origin: left center;
 }
 
@@ -2443,11 +2465,11 @@ img {
 
   .hero-portrait-stage {
     align-items: flex-start;
-    padding-top: 120px;
+    padding-top: 162px;
   }
 
   .hero-portrait-sharp {
-    height: 60svh;
+    height: 55svh;
     max-width: 100%;
     object-position: center top;
     opacity: 0.94;
@@ -2458,10 +2480,10 @@ img {
   .hero-vignette-vertical {
     background: linear-gradient(
       180deg,
-      rgba(8, 22, 19, 0.72) 0%,
-      rgba(8, 22, 19, 0.1) 26%,
-      rgba(8, 22, 19, 0.58) 64%,
-      #081613 90%
+      rgba(8, 22, 19, 0.78) 0%,
+      rgba(8, 22, 19, 0.14) 30%,
+      rgba(8, 22, 19, 0.6) 66%,
+      #081613 92%
     );
   }
 
@@ -2474,7 +2496,7 @@ img {
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
-    padding-top: 200px;
+    padding-top: 195px;
   }
 
   .hero-bottom-bar .cta-pair {
@@ -2528,11 +2550,16 @@ img {
   }
 
   .hero-h1 {
-    font-size: clamp(2.1rem, 10.5vw, 3.1rem);
+    font-size: clamp(1.85rem, 8.6vw, 2.75rem);
+  }
+
+  .hero-role {
+    font-size: 0.98rem;
+    margin-top: 10px;
   }
 
   .hero-divider {
-    margin-block: 16px 18px;
+    margin-block: 14px 16px;
   }
 
   .hero-bio {
