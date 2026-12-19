@@ -7,6 +7,7 @@ import { animate, scroll, inView } from 'https://cdn.jsdelivr.net/npm/motion@11.
 
 let lenisInstance = null;
 let projectScrollCleanups = [];
+let sectionScrollCleanups = [];
 let lastMobileState = window.innerWidth <= 860;
 
 const PROJECTS = [
@@ -360,10 +361,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initLiveClock();
   initMotionScrollEffects();
-  initMotionReveals();
+  bindSectionScrollAnimations();
   initCursorGlow();
 
-  // Re-bind project scroll direction cleanly if viewport crosses mobile breakpoint
+  // Re-bind scroll motion cleanly if viewport crosses mobile breakpoint
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
@@ -372,6 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nowMobile !== lastMobileState) {
         lastMobileState = nowMobile;
         bindProjectScrollAnimations();
+        bindSectionScrollAnimations();
       }
       if (lenisInstance) lenisInstance.resize();
     }, 180);
@@ -379,15 +381,19 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   LENIS SMOOTH SCROLL (DESKTOP WHEEL INERTIA, NATIVE MOMENTUM ON TOUCH)
+   LENIS SMOOTH SCROLL (TUNED INERTIA ACROSS EVERY SECTION + ANCHORS)
    ========================================================================== */
 
 function scrollToSection(targetEl) {
   if (!targetEl) return;
   if (lenisInstance) {
-    lenisInstance.scrollTo(targetEl, { offset: -64, duration: 1.1 });
+    lenisInstance.scrollTo(targetEl, {
+      offset: -68,
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+    });
   } else {
-    const top = targetEl.getBoundingClientRect().top + window.scrollY - 64;
+    const top = targetEl.getBoundingClientRect().top + window.scrollY - 68;
     window.scrollTo({ top, behavior: 'smooth' });
   }
 }
@@ -398,10 +404,10 @@ function initLenisSmoothScroll() {
 
   if (!prefersReduced && isFinePointer && typeof window.Lenis !== 'undefined') {
     lenisInstance = new window.Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 0.95
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4
     });
 
     function raf(time) {
@@ -411,7 +417,7 @@ function initLenisSmoothScroll() {
     requestAnimationFrame(raf);
   }
 
-  // Smooth anchor scrolling across both desktop (Lenis) and mobile (native smooth)
+  // Smooth anchor scrolling across every section link (#top, #about, #capabilities, #projects, #experience, #faq, #contact)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
@@ -473,14 +479,12 @@ function initMobileDrawer() {
 }
 
 /* ==========================================================================
-   MOTION (FRAMER MOTION v11) SCROLL-LINKED EFFECTS
+   MOTION (FRAMER MOTION v11) GLOBAL SCROLL PROGRESS + ACTIVE HEADER NAV
    ========================================================================== */
 
 function initMotionScrollEffects() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progressBar = document.getElementById('scrollProgress');
   const header = document.getElementById('siteHeader');
-  const portrait = document.querySelector('.hero-portrait-sharp');
   const navLinks = document.querySelectorAll('.mini-nav a');
   const sections = ['about', 'capabilities', 'projects', 'contact']
     .map((id) => document.getElementById(id))
@@ -489,18 +493,6 @@ function initMotionScrollEffects() {
   // Scroll-linked top mint progress bar
   if (progressBar) {
     scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
-  }
-
-  if (!prefersReduced) {
-    const heroSec = document.getElementById('top');
-    const isMobile = window.innerWidth <= 860;
-
-    if (heroSec && portrait) {
-      scroll(
-        animate(portrait, { y: [0, isMobile ? 42 : 84], scale: [1, 1.03] }, { ease: 'linear' }),
-        { target: heroSec, offset: ['start start', 'end start'] }
-      );
-    }
   }
 
   // Header glassmorphism + active nav highlight
@@ -524,6 +516,167 @@ function initMotionScrollEffects() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+/* ==========================================================================
+   MOTION SCROLL-LINKED CHOREOGRAPHY ACROSS EVERY SECTION (HERO -> FOOTER)
+   Every section moves smoothly in direct lockstep with scrolling
+   ========================================================================== */
+
+function bindSectionScrollAnimations() {
+  sectionScrollCleanups.forEach((stop) => {
+    if (typeof stop === 'function') stop();
+  });
+  sectionScrollCleanups = [];
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const isMobile = window.innerWidth <= 860;
+  const track = (stopFn) => {
+    if (typeof stopFn === 'function') sectionScrollCleanups.push(stopFn);
+  };
+
+  // 1. HERO (#top) — 3-layer cinematic scroll parallax (headline rises, portrait recedes/zooms, bottom bar lifts)
+  const heroSec = document.getElementById('top');
+  const heroTop = document.getElementById('heroTopScroll');
+  const heroBottom = document.getElementById('heroBottomScroll');
+  const portraitSharp = document.querySelector('.hero-portrait-sharp');
+  const portraitBlur = document.querySelector('.hero-portrait-blur');
+
+  if (heroSec) {
+    if (heroTop) {
+      track(
+        scroll(
+          animate(heroTop, { y: [0, isMobile ? -48 : -88], opacity: [1, 0.12] }, { ease: 'linear' }),
+          { target: heroSec, offset: ['start start', 'end 22%'] }
+        )
+      );
+    }
+    if (heroBottom) {
+      track(
+        scroll(
+          animate(heroBottom, { y: [0, isMobile ? -32 : -56], opacity: [1, 0.18] }, { ease: 'linear' }),
+          { target: heroSec, offset: ['start start', 'end 18%'] }
+        )
+      );
+    }
+    if (portraitSharp) {
+      track(
+        scroll(
+          animate(
+            portraitSharp,
+            { y: [0, isMobile ? 64 : 124], scale: [1, isMobile ? 1.06 : 1.09], opacity: [0.96, 0.28] },
+            { ease: 'linear' }
+          ),
+          { target: heroSec, offset: ['start start', 'end start'] }
+        )
+      );
+    }
+    if (portraitBlur) {
+      track(
+        scroll(
+          animate(portraitBlur, { y: [0, 56], scale: [1.14, 1.22] }, { ease: 'linear' }),
+          { target: heroSec, offset: ['start start', 'end start'] }
+        )
+      );
+    }
+  }
+
+  // 2. ABOUT (#about) — Smooth scroll-scrubbed entry
+  const aboutSec = document.getElementById('about');
+  const aboutBody = document.querySelector('.about-clean-body');
+  if (aboutSec && aboutBody) {
+    track(
+      scroll(
+        animate(aboutBody, { y: [isMobile ? 36 : 56, 0], opacity: [0.22, 1] }, { ease: 'linear' }),
+        { target: aboutSec, offset: ['start 95%', 'start 42%'] }
+      )
+    );
+  }
+
+  // 3. SECTION HEADERS — Smooth scroll glide across Capabilities, Projects, Impact, Deep Dive
+  document.querySelectorAll('.section-header-grid').forEach((hdr) => {
+    track(
+      scroll(
+        animate(hdr, { y: [isMobile ? 28 : 44, 0], opacity: [0.25, 1] }, { ease: 'linear' }),
+        { target: hdr, offset: ['start 95%', 'start 55%'] }
+      )
+    );
+  });
+
+  // 4. CAPABILITIES (#capabilities) — 4 cards fan smoothly into alignment while scrolling
+  document.querySelectorAll('.capabilities-grid .service-card').forEach((card, i) => {
+    const startY = isMobile ? 32 : 42 + i * 16;
+    track(
+      scroll(
+        animate(card, { y: [startY, 0], scale: [0.96, 1], opacity: [0.22, 1] }, { ease: 'linear' }),
+        { target: card, offset: ['start 96%', 'start 54%'] }
+      )
+    );
+  });
+
+  // 5. IMPACT & VELOCITY BENTO (#experience) — Left & right bento cards scrub cleanly into place
+  document.querySelectorAll('.bento-grid .bento-card').forEach((card, i) => {
+    const startX = isMobile ? 0 : i === 0 ? -24 : 24;
+    track(
+      scroll(
+        animate(card, { y: [isMobile ? 36 : 52, 0], x: [startX, 0], scale: [0.96, 1], opacity: [0.22, 1] }, { ease: 'linear' }),
+        { target: card, offset: ['start 96%', 'start 50%'] }
+      )
+    );
+  });
+
+  // 6. FAQ (#faq) — Sticky heading & accordion cards glide cleanly on scroll
+  document.querySelectorAll('.faq-list .faq-item').forEach((item, i) => {
+    track(
+      scroll(
+        animate(item, { y: [isMobile ? 24 : 34 + (i % 3) * 8, 0], opacity: [0.28, 1] }, { ease: 'linear' }),
+        { target: item, offset: ['start 96%', 'start 62%'] }
+      )
+    );
+  });
+
+  // 7. DEEP DIVE (#deepdive) — Featured LUMINA spotlight + 3 stacked rows scrub cleanly on scroll
+  const spotlight = document.querySelector('.spotlight-card');
+  if (spotlight) {
+    track(
+      scroll(
+        animate(spotlight, { y: [isMobile ? 36 : 54, 0], scale: [0.96, 1], opacity: [0.22, 1] }, { ease: 'linear' }),
+        { target: spotlight, offset: ['start 96%', 'start 50%'] }
+      )
+    );
+  }
+  document.querySelectorAll('.deepdive-rows .deepdive-row').forEach((row, i) => {
+    track(
+      scroll(
+        animate(row, { y: [isMobile ? 26 : 36 + i * 10, 0], opacity: [0.25, 1] }, { ease: 'linear' }),
+        { target: row, offset: ['start 96%', 'start 60%'] }
+      )
+    );
+  });
+
+  // 8. CONTACT (#contact) & FOOTER WORDMARK — Smooth scroll-linked entrance
+  const contactGrid = document.querySelector('.contact-grid');
+  if (contactGrid) {
+    track(
+      scroll(
+        animate(contactGrid, { y: [isMobile ? 32 : 48, 0], opacity: [0.25, 1] }, { ease: 'linear' }),
+        { target: contactGrid, offset: ['start 95%', 'start 52%'] }
+      )
+    );
+  }
+
+  const footerWordmark = document.querySelector('.footer-giant-wordmark');
+  const footerEl = document.querySelector('.site-footer');
+  if (footerEl && footerWordmark) {
+    track(
+      scroll(
+        animate(footerWordmark, { y: [isMobile ? 28 : 54, 0], opacity: [0.35, 1] }, { ease: 'linear' }),
+        { target: footerEl, offset: ['start 92%', 'end end'] }
+      )
+    );
+  }
 }
 
 /* ==========================================================================
@@ -1062,40 +1215,6 @@ function initLiveClock() {
 
   update();
   setInterval(update, 1000);
-}
-
-/* ==========================================================================
-   MOTION IN-VIEW REVEALS (EXCLUSIVELY OWNED BY MOTION — ZERO CSS FIGHTING)
-   ========================================================================== */
-
-function initMotionReveals() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
-  const targets = document.querySelectorAll(
-    '.about-headline, .about-lead, .about-stats-row, .about-cta-wrap, .section-header-grid, .service-card, .bento-card, .faq-item, .spotlight-card, .deepdive-row'
-  );
-
-  targets.forEach((el, i) => {
-    // Only hide initially if below the fold so nothing above-the-fold ever flashes
-    const rect = el.getBoundingClientRect();
-    if (rect.top > window.innerHeight * 0.95) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-    }
-
-    inView(
-      el,
-      () => {
-        animate(
-          el,
-          { opacity: [parseFloat(getComputedStyle(el).opacity) || 0, 1], y: [24, 0] },
-          { duration: 0.62, delay: (i % 3) * 0.055, ease: [0.22, 1, 0.36, 1] }
-        );
-      },
-      { amount: 0.14 }
-    );
-  });
 }
 
 /* ==========================================================================

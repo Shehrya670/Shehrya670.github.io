@@ -188,6 +188,17 @@ img {
   animation: heroFadeUp 0.8s var(--ease) 0.34s both;
 }
 
+.service-card,
+.bento-card,
+.faq-item,
+.spotlight-card,
+.deepdive-row,
+.about-clean-body,
+.contact-grid,
+.footer-giant-wordmark {
+  will-change: transform, opacity;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -771,6 +782,15 @@ img {
   justify-content: space-between;
   flex: 1;
   min-height: calc(100svh - 134px);
+}
+
+.hero-top-scroll,
+.hero-bottom-scroll {
+  will-change: transform, opacity;
+}
+
+.hero-bottom-scroll {
+  margin-top: auto;
 }
 
 .hero-title-wrap {
