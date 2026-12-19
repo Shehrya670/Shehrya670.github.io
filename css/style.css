@@ -456,10 +456,11 @@ img {
 
 .brand-wordmark {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-size: clamp(1.02rem, 1.55vw, 1.32rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   color: var(--white);
+  white-space: nowrap;
   transition: color 0.25s var(--ease);
 }
 
@@ -749,9 +750,9 @@ img {
   bottom: -0.06em;
   text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 11.4vw, 10.6rem);
+  font-size: clamp(1.5rem, 7.6vw, 7.2rem);
   font-weight: 700;
-  line-height: 0.84;
+  line-height: 0.88;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.08);
@@ -1110,15 +1111,28 @@ img {
 }
 
 .projects-marquee {
+  display: inline-flex;
+  width: max-content;
   font-family: var(--font-display);
   font-size: clamp(3.6rem, 12vw, 11rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.032);
+  color: rgba(255, 255, 255, 0.042);
   white-space: nowrap;
   will-change: transform;
   user-select: none;
+  animation: marqueeRTL 32s linear infinite;
+}
+
+.projects-marquee span {
+  flex-shrink: 0;
+  padding-right: 0.25em;
+}
+
+@keyframes marqueeRTL {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .filter-bar {
@@ -2100,10 +2114,10 @@ img {
 
 .footer-giant-wordmark {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 12vw, 12rem);
+  font-size: clamp(1.55rem, 8.1vw, 8.2rem);
   font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.045em;
+  line-height: 0.86;
+  letter-spacing: -0.042em;
   text-transform: lowercase;
   color: var(--mint);
   text-align: center;

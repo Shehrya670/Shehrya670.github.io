@@ -177,7 +177,7 @@ const PROJECTS = [
     filter: 'ml',
     liveUrl: null,
     githubUrl: 'https://github.com/Shehrya670/GlucoAI',
-    thumb: 'images/projects/gluco-ai.svg',
+    thumb: 'images/projects/gluco-ai.jpg',
     summary:
       'Predictive healthcare classification pipeline on the Pima Indians Diabetes benchmark using Scikit-Learn — analyzing glucose, BMI, insulin, age, and blood pressure for early diabetes risk detection.',
     highlights: [
@@ -216,7 +216,7 @@ const PROJECTS = [
     filter: 'data',
     liveUrl: null,
     githubUrl: 'https://github.com/Shehrya670/pakwheels_analysis',
-    thumb: 'images/projects/pakwheels.svg',
+    thumb: 'images/projects/pakwheels.jpg',
     summary:
       'Automotive market intelligence study analyzing 10,000+ Pakistani vehicle listings with Python and multivariate regression modeling to quantify resale value influencers, paired with an interactive stakeholder Power BI dashboard.',
     highlights: [
@@ -235,7 +235,7 @@ const PROJECTS = [
     filter: 'data',
     liveUrl: null,
     githubUrl: 'https://github.com/Shehrya670',
-    thumb: 'images/projects/mall-bi.svg',
+    thumb: 'images/projects/mall-bi.jpg',
     summary:
       'End-to-end Business Intelligence pipeline combining Pandas preprocessing with an executive Power BI dashboard — featuring custom DAX KPIs for YoY revenue growth, footfall analytics, basket size, and branch drill-through filtering.',
     highlights: [
@@ -254,7 +254,7 @@ const PROJECTS = [
     filter: 'data',
     liveUrl: null,
     githubUrl: 'https://github.com/Shehrya670',
-    thumb: 'images/projects/retail-sales.svg',
+    thumb: 'images/projects/retail-sales.jpg',
     summary:
       'Cloud-integrated retail sales forecasting workflow built with Python, Scikit-learn, AWS S3, and Amazon SageMaker — combining historical sales preprocessing, feature engineering, seasonal decomposition, and regression forecasting.',
     highlights: [
@@ -273,7 +273,7 @@ const PROJECTS = [
     filter: 'ml',
     liveUrl: null,
     githubUrl: 'https://github.com/Shehrya670',
-    thumb: 'images/projects/hospital-readmission.svg',
+    thumb: 'images/projects/hospital-readmission.jpg',
     summary:
       'Large-scale 30-day diabetic inpatient readmission study on the UCI Diabetes 130-US Hospitals dataset (~101,766 patient encounters) — benchmarking 8 model families including XGBoost, LightGBM, CatBoost, MLP, and stacking with SHAP explainability.',
     highlights: [
@@ -480,7 +480,6 @@ function initMotionScrollEffects() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progressBar = document.getElementById('scrollProgress');
   const header = document.getElementById('siteHeader');
-  const marquee = document.getElementById('projectsMarquee');
   const portrait = document.querySelector('.hero-portrait-sharp');
   const watermark = document.querySelector('.hero-watermark');
   const navLinks = document.querySelectorAll('.mini-nav a');
@@ -508,14 +507,6 @@ function initMotionScrollEffects() {
       scroll(
         animate(watermark, { y: [0, isMobile ? -28 : -60] }, { ease: 'linear' }),
         { target: heroSec, offset: ['start start', 'end start'] }
-      );
-    }
-
-    const projSec = document.getElementById('projects');
-    if (projSec && marquee) {
-      scroll(
-        animate(marquee, { x: [140, -280] }, { ease: 'linear' }),
-        { target: projSec, offset: ['start end', 'end start'] }
       );
     }
   }
