@@ -481,7 +481,6 @@ function initMotionScrollEffects() {
   const progressBar = document.getElementById('scrollProgress');
   const header = document.getElementById('siteHeader');
   const portrait = document.querySelector('.hero-portrait-sharp');
-  const watermark = document.querySelector('.hero-watermark');
   const navLinks = document.querySelectorAll('.mini-nav a');
   const sections = ['about', 'capabilities', 'projects', 'contact']
     .map((id) => document.getElementById(id))
@@ -499,13 +498,6 @@ function initMotionScrollEffects() {
     if (heroSec && portrait) {
       scroll(
         animate(portrait, { y: [0, isMobile ? 42 : 84], scale: [1, 1.03] }, { ease: 'linear' }),
-        { target: heroSec, offset: ['start start', 'end start'] }
-      );
-    }
-
-    if (heroSec && watermark) {
-      scroll(
-        animate(watermark, { y: [0, isMobile ? -28 : -60] }, { ease: 'linear' }),
         { target: heroSec, offset: ['start start', 'end start'] }
       );
     }
