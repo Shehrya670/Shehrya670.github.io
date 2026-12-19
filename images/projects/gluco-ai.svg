@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="30%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#86e9c0" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#081613" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mintGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#86e9c0"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#081613"/>
+  <rect width="1280" height="800" fill="url(#g1)"/>
+  <!-- Swiss grid lines -->
+  <line x1="320" y1="0" x2="320" y2="800" stroke="#ffffff" stroke-opacity="0.05"/>
+  <line x1="640" y1="0" x2="640" y2="800" stroke="#ffffff" stroke-opacity="0.05"/>
+  <line x1="960" y1="0" x2="960" y2="800" stroke="#ffffff" stroke-opacity="0.05"/>
+  <!-- Main Dashboard Frame -->
+  <rect x="64" y="54" width="1152" height="692" rx="16" fill="#0b1917" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Top bar -->
+  <line x1="64" y1="118" x2="1216" y2="118" stroke="#ffffff" stroke-opacity="0.08"/>
+  <circle cx="102" cy="86" r="6" fill="#86e9c0"/>
+  <circle cx="124" cy="86" r="6" fill="#ffffff" fill-opacity="0.22"/>
+  <circle cx="146" cy="86" r="6" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="180" y="92" fill="#e6f2ec" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2">GLUCOAI · CLINICAL DIABETES PREDICTION</text>
+  <rect x="1032" y="70" width="150" height="32" rx="16" fill="#86e9c0" fill-opacity="0.14" stroke="#86e9c0" stroke-opacity="0.45"/>
+  <text x="1107" y="91" text-anchor="middle" fill="#86e9c0" font-family="monospace" font-size="13" font-weight="700">SCIKIT-LEARN</text>
+
+  <!-- Left Diagnostic Cards -->
+  <rect x="98" y="152" width="330" height="122" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="124" y="188" fill="#86e9c0" font-family="monospace" font-size="13" letter-spacing="1.5">PLASMA GLUCOSE</text>
+  <text x="124" y="242" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">118 <tspan font-size="18" fill="#86e9c0">mg/dL</tspan></text>
+
+  <rect x="98" y="294" width="330" height="122" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="124" y="330" fill="#86e9c0" font-family="monospace" font-size="13" letter-spacing="1.5">BODY MASS INDEX (BMI)</text>
+  <text x="124" y="384" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">24.6 <tspan font-size="18" fill="#86e9c0">kg/m²</tspan></text>
+
+  <rect x="98" y="436" width="330" height="122" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="124" y="472" fill="#86e9c0" font-family="monospace" font-size="13" letter-spacing="1.5">BLOOD PRESSURE</text>
+  <text x="124" y="526" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">76 <tspan font-size="18" fill="#86e9c0">mmHg</tspan></text>
+
+  <rect x="98" y="578" width="330" height="128" rx="12" fill="#06110e" stroke="#86e9c0" stroke-opacity="0.3"/>
+  <text x="124" y="616" fill="#e6f2ec" font-family="monospace" font-size="13" letter-spacing="1.5">BENCHMARK DATASET</text>
+  <text x="124" y="656" fill="#86e9c0" font-family="sans-serif" font-size="22" font-weight="700">Pima Indians Diabetes</text>
+  <text x="124" y="684" fill="#94a3b8" font-family="monospace" font-size="13">8 Clinical Features · Binary Target</text>
+
+  <!-- Center Probability Gauge -->
+  <rect x="456" y="152" width="348" height="310" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="484" y="188" fill="#e6f2ec" font-family="monospace" font-size="14" letter-spacing="1.5">EARLY RISK PROBABILITY</text>
+  <circle cx="630" cy="322" r="96" stroke="#ffffff" stroke-opacity="0.09" stroke-width="18"/>
+  <circle cx="630" cy="322" r="96" stroke="url(#mintGrad)" stroke-width="18" stroke-dasharray="440 603" stroke-linecap="round" transform="rotate(-90 630 322)"/>
+  <text x="630" y="318" text-anchor="middle" fill="#86e9c0" font-family="sans-serif" font-size="48" font-weight="700">21.4%</text>
+  <text x="630" y="352" text-anchor="middle" fill="#e6f2ec" font-family="monospace" font-size="13" letter-spacing="1.5">LOW RISK PROFILE</text>
+
+  <!-- Right Feature Importance -->
+  <rect x="832" y="152" width="350" height="310" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="860" y="188" fill="#e6f2ec" font-family="monospace" font-size="14" letter-spacing="1.5">FEATURE IMPORTANCE</text>
+  <text x="860" y="232" fill="#d5e5de" font-family="monospace" font-size="13">GLUCOSE</text>
+  <rect x="860" y="242" width="290" height="14" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="860" y="242" width="262" height="14" rx="4" fill="#86e9c0"/>
+  <text x="860" y="286" fill="#d5e5de" font-family="monospace" font-size="13">BMI</text>
+  <rect x="860" y="296" width="290" height="14" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="860" y="296" width="208" height="14" rx="4" fill="#86e9c0" fill-opacity="0.85"/>
+  <text x="860" y="340" fill="#d5e5de" font-family="monospace" font-size="13">AGE</text>
+  <rect x="860" y="350" width="290" height="14" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="860" y="350" width="164" height="14" rx="4" fill="#ffffff" fill-opacity="0.72"/>
+  <text x="860" y="394" fill="#d5e5de" font-family="monospace" font-size="13">INSULIN</text>
+  <rect x="860" y="404" width="290" height="14" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="860" y="404" width="128" height="14" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+
+  <!-- Bottom Wide Classifier Comparison -->
+  <rect x="456" y="486" width="726" height="220" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="484" y="524" fill="#e6f2ec" font-family="monospace" font-size="14" letter-spacing="1.5">CLASSIFICATION MODEL BENCHMARK (CROSS-VALIDATED)</text>
+  <rect x="484" y="550" width="210" height="126" rx="10" fill="#0b1917" stroke="#86e9c0" stroke-opacity="0.45"/>
+  <text x="506" y="582" fill="#86e9c0" font-family="monospace" font-size="12">RANDOM FOREST</text>
+  <text x="506" y="632" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">84.2%</text>
+  <text x="506" y="658" fill="#94a3b8" font-family="monospace" font-size="12">BEST F1 / ROC-AUC</text>
+
+  <rect x="714" y="550" width="210" height="126" rx="10" fill="#0b1917" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="736" y="582" fill="#d5e5de" font-family="monospace" font-size="12">LOGISTIC REG</text>
+  <text x="736" y="632" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">79.6%</text>
+  <text x="736" y="658" fill="#94a3b8" font-family="monospace" font-size="12">LINEAR BASELINE</text>
+
+  <rect x="944" y="550" width="210" height="126" rx="10" fill="#0b1917" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="966" y="582" fill="#d5e5de" font-family="monospace" font-size="12">SVM (RBF)</text>
+  <text x="966" y="632" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">81.1%</text>
+  <text x="966" y="658" fill="#94a3b8" font-family="monospace" font-size="12">KERNEL CLASSIFIER</text>
+</svg>

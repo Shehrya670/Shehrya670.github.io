@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <radialGradient id="g5" cx="25%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#86e9c0" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#081613" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#081613"/>
+  <rect width="1280" height="800" fill="url(#g5)"/>
+  <rect x="64" y="54" width="1152" height="692" rx="16" fill="#0b1917" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <line x1="64" y1="118" x2="1216" y2="118" stroke="#ffffff" stroke-opacity="0.08"/>
+  <circle cx="102" cy="86" r="6" fill="#86e9c0"/>
+  <circle cx="124" cy="86" r="6" fill="#ffffff" fill-opacity="0.22"/>
+  <circle cx="146" cy="86" r="6" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="180" y="92" fill="#e6f2ec" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2">HOSPITAL READMISSION · UCI 101,766 ENCOUNTERS</text>
+  <rect x="1012" y="70" width="170" height="32" rx="16" fill="#86e9c0" fill-opacity="0.14" stroke="#86e9c0" stroke-opacity="0.45"/>
+  <text x="1097" y="91" text-anchor="middle" fill="#86e9c0" font-family="monospace" font-size="13" font-weight="700">XGB · LGBM · SHAP</text>
+
+  <!-- KPI Row -->
+  <rect x="98" y="148" width="256" height="114" rx="12" fill="#06110e" stroke="#86e9c0" stroke-opacity="0.35"/>
+  <text x="122" y="182" fill="#86e9c0" font-family="monospace" font-size="12" letter-spacing="1.4">PATIENT ENCOUNTERS</text>
+  <text x="122" y="234" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="700">101,766</text>
+
+  <rect x="374" y="148" width="256" height="114" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="398" y="182" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.4">MODELS BENCHMARKED</text>
+  <text x="398" y="234" fill="#86e9c0" font-family="sans-serif" font-size="36" font-weight="700">8 STACKS</text>
+
+  <rect x="650" y="148" width="256" height="114" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="674" y="182" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.4">CALIBRATION</text>
+  <text x="674" y="234" fill="#ffffff" font-family="sans-serif" font-size="32" font-weight="700">BRIER OPT</text>
+
+  <rect x="926" y="148" width="256" height="114" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="950" y="182" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.4">EXPLAINABILITY</text>
+  <text x="950" y="234" fill="#86e9c0" font-family="sans-serif" font-size="36" font-weight="700">SHAP</text>
+
+  <!-- Left SHAP Feature Attribution Panel -->
+  <rect x="98" y="286" width="560" height="420" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="126" y="326" fill="#e6f2ec" font-family="monospace" font-size="14" letter-spacing="1.5">SHAP 30-DAY READMISSION DRIVERS</text>
+  <text x="126" y="382" fill="#d5e5de" font-family="monospace" font-size="13">PRIOR INPATIENT VISITS</text>
+  <rect x="126" y="394" width="490" height="16" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="126" y="394" width="435" height="16" rx="4" fill="#86e9c0"/>
+
+  <text x="126" y="454" fill="#d5e5de" font-family="monospace" font-size="13">DISCHARGE DISPOSITION</text>
+  <rect x="126" y="466" width="490" height="16" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="126" y="466" width="352" height="16" rx="4" fill="#86e9c0" fill-opacity="0.82"/>
+
+  <text x="126" y="526" fill="#d5e5de" font-family="monospace" font-size="13">NUMBER OF DIAGNOSES</text>
+  <rect x="126" y="538" width="490" height="16" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="126" y="538" width="286" height="16" rx="4" fill="#ffffff" fill-opacity="0.72"/>
+
+  <text x="126" y="598" fill="#d5e5de" font-family="monospace" font-size="13">TIME IN HOSPITAL (DAYS)</text>
+  <rect x="126" y="610" width="490" height="16" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="126" y="610" width="224" height="16" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+
+  <!-- Right Model Comparison ROC / PR-AUC Panel -->
+  <rect x="682" y="286" width="500" height="420" rx="12" fill="#06110e" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="710" y="326" fill="#e6f2ec" font-family="monospace" font-size="14" letter-spacing="1.5">ENSEMBLE &amp; STACKING BENCHMARK</text>
+  <rect x="720" y="430" width="48" height="200" rx="6" fill="#ffffff" fill-opacity="0.24"/>
+  <rect x="786" y="404" width="48" height="226" rx="6" fill="#ffffff" fill-opacity="0.38"/>
+  <rect x="852" y="378" width="48" height="252" rx="6" fill="#86e9c0" fill-opacity="0.72"/>
+  <rect x="918" y="366" width="48" height="264" rx="6" fill="#86e9c0" fill-opacity="0.86"/>
+  <rect x="984" y="358" width="48" height="272" rx="6" fill="#86e9c0"/>
+  <rect x="1050" y="344" width="54" height="286" rx="6" fill="#ffffff" stroke="#86e9c0" stroke-width="3"/>
+  <text x="726" y="662" fill="#94a3b8" font-family="monospace" font-size="11">LR</text>
+  <text x="794" y="662" fill="#94a3b8" font-family="monospace" font-size="11">RF</text>
+  <text x="856" y="662" fill="#86e9c0" font-family="monospace" font-size="11">XGB</text>
+  <text x="920" y="662" fill="#86e9c0" font-family="monospace" font-size="11">LGBM</text>
+  <text x="988" y="662" fill="#86e9c0" font-family="monospace" font-size="11">CAT</text>
+  <text x="1052" y="662" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STACK</text>
+</svg>

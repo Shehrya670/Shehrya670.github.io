@@ -1,2113 +1,743 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shehryar Ahmad Khalil — Data Scientist & ML Engineer</title>
   <meta name="description"
-    content="Portfolio of Shehryar Ahmad Khalil — Data Scientist & Machine Learning Engineer. Machine Learning, Deep Learning, PostgreSQL Database Engineering, and Business Intelligence.">
+    content="Portfolio of Shehryar Ahmad Khalil — Data Scientist, Machine Learning Engineer, and SQL Data Architect based in Islamabad, Pakistan.">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23081613'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='34' fill='%2386e9c0'%3ES.%3C/text%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (UI Meta) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    /* DESIGN SYSTEM TOKENS */
-    :root {
-      --bg: #0b0f17;
-      --surface: #141a27;
-      --surface-card: #1b2333;
-      --surface-card-hover: #222c40;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(0, 245, 160, 0.3);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #00f5a0;
-      --accent-secondary: #38bdf8;
-      --accent-glow: rgba(0, 245, 160, 0.15);
-      --radius: 12px;
-      --radius-sm: 6px;
-      --radius-pill: 60px;
-      --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-card: #f1f5f9;
-      --surface-card-hover: #e2e8f0;
-      --border: rgba(0, 0, 0, 0.08);
-      --border-hover: rgba(14, 165, 233, 0.4);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #94a3b8;
-      --accent: #0284c7;
-      --accent-secondary: #0d9488;
-      --accent-glow: rgba(2, 132, 199, 0.12);
-      --shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    code,
-    pre,
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* NAVIGATION */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 500;
-      padding: 18px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(11, 15, 23, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      transition: var(--transition);
-    }
-
-    [data-theme="light"] nav {
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.3px;
-    }
-
-    .nav-logo img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .theme-toggle-btn {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .theme-toggle-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 26px;
-      height: 18px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      z-index: 600;
-    }
-
-    .menu-toggle span {
-      width: 100%;
-      height: 2px;
-      background: var(--text-primary);
-      border-radius: 2px;
-      transition: var(--transition);
-    }
-
-    /* HERO SECTION */
-    #hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding: 130px 48px 80px;
-      position: relative;
-    }
-
-    .hero-container {
-      max-width: 1140px;
-      width: 100%;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-glow);
-      border: 1px solid rgba(0, 245, 160, 0.3);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 24px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulseDot 2s infinite;
-    }
-
-    @keyframes pulseDot {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 0.4;
-        transform: scale(1.3);
-      }
-    }
-
-    .hero-name {
-      font-size: clamp(42px, 5.5vw, 64px);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -2px;
-      margin-bottom: 16px;
-      color: var(--text-primary);
-    }
-
-    .hero-name span {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 36px;
-      max-width: 580px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-
-    /* BUTTONS */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--accent);
-      color: #0b0f17;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 14px 28px;
-      border-radius: var(--radius);
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      box-shadow: 0 8px 24px rgba(0, 245, 160, 0.25);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(0, 245, 160, 0.35);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-card);
-      color: var(--text-primary);
-      font-weight: 600;
-      font-size: 13.5px;
-      padding: 14px 28px;
-      border-radius: var(--radius);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-
-    /* HERO MODEL WIDGET CARD */
-    .hero-widget-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .widget-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .widget-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .widget-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .metric-box {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      text-align: center;
-    }
-
-    .metric-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .metric-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-top: 4px;
-    }
-
-    .code-snippet {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      overflow-x: auto;
-    }
-
-    .code-snippet .kw {
-      color: #f43f5e;
-    }
-
-    .code-snippet .fn {
-      color: #38bdf8;
-    }
-
-    .code-snippet .str {
-      color: var(--accent);
-    }
-
-    .code-snippet .cm {
-      color: var(--text-muted);
-    }
-
-    /* STATS STRIP */
-    .hero-stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin-top: 40px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stat-num {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text-primary);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 100px 48px;
-      position: relative;
-    }
-
-    .section-container {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      margin-bottom: 56px;
-    }
-
-    .section-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: var(--text-primary);
-    }
-
-    /* ABOUT SECTION */
-    #about {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .about-text p strong {
-      color: var(--text-primary);
-    }
-
-    .skill-bar-section {
-      margin-top: 32px;
-    }
-
-    .skill-bar-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .bar-item {
-      margin-bottom: 18px;
-    }
-
-    .bar-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .bar-track {
-      height: 6px;
-      background: var(--surface-card);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 3px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-secondary) 100%);
-      width: 0%;
-      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .profile-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-      text-align: center;
-    }
-
-    .profile-img-frame {
-      width: 140px;
-      height: 140px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid var(--accent);
-    }
-
-    .profile-img-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .profile-name {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .profile-role {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
-
-    .detail-table {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      text-align: left;
-    }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .detail-key {
-      color: var(--text-muted);
-    }
-
-    .detail-val {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .detail-val a {
-      color: var(--accent-secondary);
-      text-decoration: none;
-    }
-
-    /* WORK EXPERIENCE SECTION */
-    #experience {}
-
-    .exp-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 40px;
-      box-shadow: var(--shadow);
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .exp-company-badge {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .exp-company-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-sm);
-      background: var(--accent-glow);
-      border: 1px solid rgba(0, 245, 160, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: var(--accent);
-      font-size: 22px;
-    }
-
-    .exp-role {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .exp-company {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .exp-period {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-glow);
-      border: 1px solid rgba(0, 245, 160, 0.3);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-weight: 600;
-    }
-
-    .exp-quote {
-      background: var(--surface-card);
-      border-left: 3px solid var(--accent-secondary);
-      padding: 16px 20px;
-      border-radius: 6px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 28px;
-    }
-
-    .exp-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .exp-bullets li {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      position: relative;
-      padding-left: 24px;
-    }
-
-    .exp-bullets li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .exp-bullets li strong {
-      color: var(--text-primary);
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      padding: 6px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      transition: var(--transition);
-    }
-
-    .tag:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* TECHNICAL SKILLS SECTION */
-    #skills {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 40px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      background: var(--accent);
-      color: #0b0f17;
-      border-color: var(--accent);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .skill-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      transition: var(--transition);
-    }
-
-    .skill-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .skill-card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text-primary);
-    }
-
-    /* PROJECTS SECTION */
-    #projects {}
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-    }
-
-    .project-tag-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--accent);
-      background: var(--accent-glow);
-      padding: 4px 10px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 16px;
-    }
-
-    .project-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-
-    .project-desc {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    .project-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .project-link-action {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* EDUCATION & CERTS */
-    #education {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .edu-cert-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-    }
-
-    .edu-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px;
-    }
-
-    .edu-degree {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .edu-school {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .edu-period {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .cert-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .cert-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    .cert-item:hover {
-      border-color: var(--accent);
-    }
-
-    .cert-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .cert-issuer {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* LEADERSHIP */
-    #leadership {}
-
-    .lead-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .lead-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-    }
-
-    .lead-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .lead-org {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .lead-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    /* CONTACT HUB REDESIGN */
-    #contact {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-card-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: stretch;
-    }
-
-    .contact-info-card,
-    .contact-form-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .avail-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-glow);
-      border: 1px solid rgba(0, 245, 160, 0.3);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 24px;
-      width: fit-content;
-    }
-
-    .contact-channel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .channel-box {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      transition: var(--transition);
-    }
-
-    .channel-box:hover {
-      border-color: var(--accent);
-    }
-
-    .channel-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--accent-glow);
-      border: 1px solid rgba(0, 245, 160, 0.25);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .channel-details {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .channel-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-    }
-
-    .channel-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .channel-val:hover {
-      color: var(--accent);
-    }
-
-    .btn-copy-chip {
-      background: var(--accent);
-      color: #0b0f17;
-      border: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: var(--transition);
-    }
-
-    .btn-copy-chip:hover {
-      transform: scale(1.06);
-    }
-
-    .social-connect-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .social-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    .social-pill-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* FORM STYLES */
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-      text-align: left;
-    }
-
-    .form-label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      letter-spacing: 0.05em;
-    }
-
-    .form-input {
-      width: 100%;
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      color: var(--text-primary);
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .form-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 110px;
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    footer span {
-      color: var(--text-primary);
-    }
-
-    /* MODAL */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 15, 23, 0.88);
-      backdrop-filter: blur(16px);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      opacity: 0;
-      pointer-events: none;
-      transition: var(--transition);
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 680px;
-      width: 100%;
-      padding: 40px;
-      position: relative;
-      max-height: 85vh;
-      overflow-y: auto;
-      transform: translateY(20px);
-      transition: var(--transition);
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 24px;
-      cursor: pointer;
-    }
-
-    .modal-close:hover {
-      color: var(--text-primary);
-    }
-
-    /* RESPONSIVE BREAKPOINTS */
-    @media (max-width: 990px) {
-      nav {
-        padding: 16px 24px;
-      }
-
-      section {
-        padding: 80px 24px;
-      }
-
-      #hero {
-        padding: 120px 24px 60px;
-      }
-
-      .hero-container {
-        grid-template-columns: 1fr;
-        gap: 48px;
-      }
-
-      .about-grid,
-      .projects-grid,
-      .edu-cert-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .lead-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-stats-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      footer {
-        padding: 24px;
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: flex;
-      }
-
-      .nav-links {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 80vw;
-        max-width: 320px;
-        height: 100vh;
-        background: var(--surface);
-        border-left: 1px solid var(--border);
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 28px;
-        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        z-index: 550;
-      }
-
-      .nav-links.active {
-        right: 0;
-      }
-
-      .exp-card {
-        padding: 24px;
-      }
-
-      .email-box {
-        flex-direction: column;
-        width: 100%;
-        gap: 16px;
-      }
-
-      .widget-metrics {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      section {
-        padding: 60px 16px;
-      }
-
-      .hero-name {
-        font-size: 34px;
-      }
-
-      .hero-ctas {
-        flex-direction: column;
-      }
-
-      .btn-primary,
-      .btn-secondary {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- NAVIGATION BAR -->
-  <nav>
-    <a href="#hero" class="nav-logo">
-      <img src="profile.jpeg" alt="Shehryar Ahmad Khalil" onerror="tryNextProfileImage(this)"
-        data-srcs="profile.jpeg,assets/profile.jpeg,images/profile.jpeg">
-      <span>Shehryar Ahmad Khalil</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li>
-        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light/Dark Theme">
-          <i class="fa-regular fa-sun" id="themeIcon"></i>
+  <!-- FIXED 4-COLUMN SWISS BACKGROUND GRID -->
+  <div class="global-grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="obsidian-shell header-inner">
+      <a href="#top" class="brand-wordmark">shehryar.</a>
+
+      <div class="header-right">
+        <nav class="mini-nav" aria-label="Primary Navigation">
+          <a href="#about">ABOUT</a>
+          <a href="#capabilities">CAPABILITIES</a>
+          <a href="#projects">PROJECTS</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open Project Index (Ctrl+K)"
+          title="Project Index (⌘K)">
+          <span></span>
+          <span></span>
         </button>
-      </li>
-    </ul>
-  </nav>
-
-  <!-- HERO SECTION -->
-  <section id="hero">
-    <div class="hero-container">
-      <div>
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>AVAILABLE FOR DATA SCIENCE & ML ROLES</span>
-        </div>
-        <h1 class="hero-name">Shehryar<br><span>Ahmad Khalil</span></h1>
-        <div class="hero-subtitle">Data Scientist · Machine Learning Engineer</div>
-        <p class="hero-desc">BS Data Science student at COMSATS University Islamabad. Building production machine
-          learning models, automated Python ETL pipelines, and high-performance SQL database architectures.</p>
-
-        <div class="hero-ctas">
-          <a href="#projects" class="btn-primary">Explore Selected Projects →</a>
-          <a href="Shehryar_Ahmad_Khalil_Resume.pdf" download class="btn-secondary"><i
-              class="fa-solid fa-download"></i> Download Resume</a>
-          <a href="mailto:shehryarahmadkhalil055@gmail.com" class="btn-secondary"><i
-              class="fa-regular fa-envelope"></i> Contact Me</a>
-        </div>
-
-        <div class="hero-stats-strip">
-          <div>
-            <div class="stat-num">8+</div>
-            <div class="stat-lbl">ML Projects</div>
-          </div>
-          <div>
-            <div class="stat-num">92%</div>
-            <div class="stat-lbl">Model Precision</div>
-          </div>
-          <div>
-            <div class="stat-num">9</div>
-            <div class="stat-lbl">Certifications</div>
-          </div>
-          <div>
-            <div class="stat-num">2 Mo</div>
-            <div class="stat-lbl">Industry Experience</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE MODEL PERFORMANCE METRIC WIDGET -->
-      <div class="hero-widget-card">
-        <div class="widget-header">
-          <div class="widget-title">
-            <i class="fa-solid fa-microchip"></i> MODEL METRICS · RANDOM FOREST
-          </div>
-          <span
-            style="font-family:'JetBrains Mono'; font-size:11px; color:var(--accent); background:var(--accent-glow); padding:2px 8px; border-radius:4px;">VALIDATED</span>
-        </div>
-
-        <div class="widget-metrics">
-          <div class="metric-box">
-            <div class="metric-val">0.942</div>
-            <div class="metric-lbl">AUC-ROC</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">92.4%</div>
-            <div class="metric-lbl">Precision</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">0.918</div>
-            <div class="metric-lbl">F1-Score</div>
-          </div>
-        </div>
-
-        <div class="code-snippet">
-          <span class="cm"># Python Pipeline & Feature Matrix</span><br>
-          <span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier<br>
-          <span class="kw">from</span> sklearn.metrics <span class="kw">import</span> roc_auc_score<br><br>
-          model = <span class="fn">RandomForestClassifier</span>(n_estimators=<span class="str">200</span>, max_depth=<span
-            class="str">12</span>)<br>
-          model.<span class="fn">fit</span>(X_train, y_train)<br>
-          score = <span class="fn">roc_auc_score</span>(y_val, model.<span
-            class="fn">predict_proba</span>(X_val)[:,1])
-        </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- SECTION 01: ABOUT ME -->
-  <section id="about">
-    <div class="section-container">
-      <div class="section-header">
-        <div class="section-tag">01 · OVERVIEW</div>
-        <h2 class="section-title">About Me</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I am a <strong>final-year Data Science student</strong> at COMSATS University Islamabad (7th semester),
-            passionate about turning complex raw data into actionable decision intelligence.</p>
-          <p>My core engineering domain spans the entire Machine Learning lifecycle — from <strong>feature extraction,
-              ETL pipeline design, and SQL query optimization</strong> to statistical hypothesis testing, classification
-            modeling, and BI dashboard deployment.</p>
-          <p>Recently completed a 2-month Data Science internship at <strong>Qaswa Industries Pvt Ltd</strong>,
-            building Python data extraction scripts, managing PostgreSQL database schemas, and integrating enterprise data stores within Odoo ERP.</p>
-
-          <div class="skill-bar-section">
-            <div class="skill-bar-title">CORE PROFICIENCY MATRIX</div>
-            <div class="bar-item">
-              <div class="bar-header"><span>Python & ML (Scikit-learn, TensorFlow)</span><span>90%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-width="90%"></div>
-              </div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-header"><span>Data Visualization (Power BI, DAX, Seaborn)</span><span>85%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-width="85%"></div>
-              </div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-header"><span>Predictive Modeling & Statistical AI</span><span>82%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-width="82%"></div>
-              </div>
-            </div>
-            <div class="bar-item">
-              <div class="bar-header"><span>SQL, PostgreSQL & Database Systems</span><span>80%</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" data-width="80%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-card">
-          <div class="profile-img-frame">
-            <img src="profile.jpeg" alt="Shehryar Ahmad Khalil Profile" onerror="tryNextProfileImage(this)"
-              data-srcs="profile.jpeg,assets/profile.jpeg,images/profile.jpeg">
-          </div>
-          <div class="profile-name">Shehryar Ahmad Khalil</div>
-          <div class="profile-role">Data Scientist · ML Engineer</div>
-          <div class="detail-table">
-            <div class="detail-row"><span class="detail-key">Degree</span><span class="detail-val">BS Data Science (7th Sem)</span></div>
-            <div class="detail-row"><span class="detail-key">University</span><span class="detail-val">COMSATS Islamabad</span></div>
-            <div class="detail-row"><span class="detail-key">Location</span><span class="detail-val">Islamabad, Pakistan</span></div>
-            <div class="detail-row"><span class="detail-key">GitHub</span><span class="detail-val"><a
-                  href="https://github.com/Shehrya670" target="_blank">github.com/Shehrya670</a></span></div>
-            <div class="detail-row"><span class="detail-key">LinkedIn</span><span class="detail-val"><a
-                  href="https://www.linkedin.com/in/shehryar-ahmad-khalil-883b28267"
-                  target="_blank">shehryar-ahmad-khalil</a></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 02: WORK EXPERIENCE -->
-  <section id="experience">
-    <div class="section-container">
-      <div class="section-header">
-        <div class="section-tag">02 · EXPERIENCE</div>
-        <h2 class="section-title">Work Experience</h2>
+  <main>
+    <!-- ====================================================================
+         SECTION 1: HERO (#top)
+         ==================================================================== -->
+    <section class="hero-section" id="top">
+      <!-- Dual-layer atmospheric portrait treatment -->
+      <div class="hero-portrait-stage" aria-hidden="true">
+        <img src="profile.jpeg" alt="" class="hero-portrait-blur">
+        <img src="profile.jpeg" alt="Shehryar Ahmad Khalil" class="hero-portrait-sharp">
+        <div class="hero-vignette-mint"></div>
+        <div class="hero-vignette-horizontal"></div>
+        <div class="hero-vignette-vertical"></div>
       </div>
 
-      <div class="exp-card">
-        <div class="exp-header">
-          <div class="exp-company-badge">
-            <div class="exp-company-icon">Q</div>
-            <div>
-              <div class="exp-role">Data Science Intern</div>
-              <div class="exp-company">Qaswa Industries Pvt Ltd · Remote / On-Site</div>
+      <!-- Giant Bottom-Anchored Watermark -->
+      <div class="hero-watermark" aria-hidden="true">SHEHRYAR KHALIL</div>
+
+      <div class="obsidian-shell hero-content">
+        <div>
+          <div class="hero-status-row">
+            <span class="hero-live-badge">
+              <span class="hero-live-dot"></span>
+              AVAILABLE FOR DATA SCIENCE &amp; ML ROLES
+            </span>
+          </div>
+          <div class="hero-title-wrap">
+            <h1 class="hero-h1">DATA SYSTEMS<br>THAT DELIVER.</h1>
+          </div>
+
+          <div class="hero-divider"></div>
+
+          <div class="grid-4 hero-mid-row">
+            <div class="col-start-4 col-span-1" style="display:flex; justify-content:flex-end;">
+              <a href="https://lumina-v2-coral.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="hero-recent-card">
+                <div class="hero-recent-thumb" style="padding:0;">
+                  <img src="images/projects/lumina-fyp.jpg" alt="Lumina FYP Live Platform"
+                    class="project-thumb-img hero-recent-thumb-inner">
+                </div>
+                <div class="hero-recent-meta">
+                  <span>LUMINA FYP · LIVE</span>
+                  <span>↗</span>
+                </div>
+              </a>
             </div>
           </div>
-          <div class="exp-period">JULY 1, 2025 – AUGUST 28, 2025 · 2 MONTHS</div>
         </div>
 
-        <div class="exp-quote">
-          "Recently completed a 2-month Data Science internship at <strong>Qaswa Industries Pvt Ltd</strong>, automating data pipelines with <strong>Python</strong>, optimizing <strong>PostgreSQL</strong> relational databases, and integrating enterprise data within <strong>Odoo ERP</strong>."
-        </div>
-
-        <ul class="exp-bullets">
-          <li><strong>Python Data Pipeline Automation:</strong> Designed and executed Python ETL scripts to extract, clean,
-            and transform multi-source enterprise operational data, eliminating manual spreadsheet workflows.</li>
-          <li><strong>PostgreSQL Database Engineering:</strong> Modeled, queried, and maintained relational database
-            schemas in <strong>PostgreSQL</strong>. Wrote optimized SQL queries, joins, and aggregations for transaction processing.</li>
-          <li><strong>Odoo ERP Integration:</strong> Synchronized relational database tables with <strong>Odoo ERP</strong>,
-            enabling cross-departmental reporting, inventory tracking, and sales analytics.</li>
-          <li><strong>Exploratory Data Analysis & Reporting:</strong> Analyzed transactional trends, engineered feature sets,
-            and delivered executive data visualizations for departmental decision making.</li>
-        </ul>
-
-        <div class="tag-cloud">
-          <span class="tag">Python</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Odoo ERP</span>
-          <span class="tag">SQL & Query Optimization</span>
-          <span class="tag">ETL Data Pipelines</span>
-          <span class="tag">Exploratory Data Analysis (EDA)</span>
-          <span class="tag">Process Automation</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 03: TECHNICAL SKILLS -->
-  <section id="skills">
-    <div class="section-container">
-      <div class="section-header">
-        <div class="section-tag">03 · TECH STACK</div>
-        <h2 class="section-title">Technical Skills</h2>
-      </div>
-
-      <div class="filter-tabs">
-        <button class="tab-btn active" data-filter="all">All Skills</button>
-        <button class="tab-btn" data-filter="ml">Machine Learning & AI</button>
-        <button class="tab-btn" data-filter="data">Data Engineering</button>
-        <button class="tab-btn" data-filter="bi">BI & Analytics</button>
-        <button class="tab-btn" data-filter="tools">Languages & Tools</button>
-      </div>
-
-      <div class="skills-grid" id="skillsGrid">
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-title"><i class="fa-solid fa-code" style="color:var(--accent); margin-right:8px;"></i> Languages</div>
-          <div class="tag-cloud">
-            <span class="tag">Python</span>
-            <span class="tag">R</span>
-            <span class="tag">SQL</span>
-            <span class="tag">PostgreSQL</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="ml">
-          <div class="skill-card-title"><i class="fa-solid fa-brain" style="color:var(--accent); margin-right:8px;"></i> Machine Learning</div>
-          <div class="tag-cloud">
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">TensorFlow</span>
-            <span class="tag">Classification</span>
-            <span class="tag">Regression</span>
-            <span class="tag">Clustering</span>
-            <span class="tag">NLP</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="bi">
-          <div class="skill-card-title"><i class="fa-solid fa-chart-pie" style="color:var(--accent); margin-right:8px;"></i> BI & Visualization</div>
-          <div class="tag-cloud">
-            <span class="tag">Power BI</span>
-            <span class="tag">Tableau</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag">Seaborn</span>
-            <span class="tag">Plotly</span>
-            <span class="tag">DAX</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="data">
-          <div class="skill-card-title"><i class="fa-solid fa-database" style="color:var(--accent); margin-right:8px;"></i> Data Engineering</div>
-          <div class="tag-cloud">
-            <span class="tag">Pandas</span>
-            <span class="tag">NumPy</span>
-            <span class="tag">ETL Pipelines</span>
-            <span class="tag">Data Warehousing</span>
-            <span class="tag">Odoo ERP</span>
-            <span class="tag">EDA</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-title"><i class="fa-solid fa-cloud" style="color:var(--accent); margin-right:8px;"></i> Cloud & Environment</div>
-          <div class="tag-cloud">
-            <span class="tag">AWS (Concepts)</span>
-            <span class="tag">Git & GitHub</span>
-            <span class="tag">Jupyter</span>
-            <span class="tag">Google Colab</span>
-            <span class="tag">Excel</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="ml">
-          <div class="skill-card-title"><i class="fa-solid fa-sliders" style="color:var(--accent); margin-right:8px;"></i> ML Optimization</div>
-          <div class="tag-cloud">
-            <span class="tag">Feature Engineering</span>
-            <span class="tag">Cross-Validation</span>
-            <span class="tag">Hyperparameter Tuning</span>
-            <span class="tag">Time-Series</span>
-            <span class="tag">AUC-ROC</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="bi">
-          <div class="skill-card-title"><i class="fa-solid fa-chart-line" style="color:var(--accent); margin-right:8px;"></i> Statistical AI</div>
-          <div class="tag-cloud">
-            <span class="tag">Business Intelligence</span>
-            <span class="tag">Big Data Analytics</span>
-            <span class="tag">Data Mining</span>
-            <span class="tag">Hypothesis Testing</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="tools">
-          <div class="skill-card-title"><i class="fa-solid fa-people-group" style="color:var(--accent); margin-right:8px;"></i> Leadership</div>
-          <div class="tag-cloud">
-            <span class="tag">Agile Team Lead</span>
-            <span class="tag">Event Coordination</span>
-            <span class="tag">Stakeholder Reporting</span>
-            <span class="tag">Technical Writing</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 04: SELECTED PROJECTS -->
-  <section id="projects">
-    <div class="section-container">
-      <div class="section-header">
-        <div class="section-tag">04 · PORTFOLIO</div>
-        <h2 class="section-title">Selected Projects</h2>
-      </div>
-
-      <div class="projects-grid">
-        <!-- PROJECT 1 -->
-        <div class="project-card"
-          onclick="openProjectModal('LUMINA (FYP)', 'AI-powered Educational & Career Readiness Platform', 'Python, NLP, TensorFlow, Collaborative Filtering', 'Integrates NLP and collaborative filtering algorithms for personalized learning paths and career gap analysis across 18+ modules. Leading a 3-member Agile engineering team.')">
-          <div>
-            <div class="project-tag-pill">FINAL YEAR PROJECT</div>
-            <div class="project-title">LUMINA — AI Learning Platform</div>
-            <p class="project-desc">AI-powered educational & career readiness platform with NLP recommendation engines and skill gap analytics.</p>
-          </div>
-          <div class="project-footer">
-            <div class="tag-cloud"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TensorFlow</span></div>
-            <span class="project-link-action">View Details →</span>
-          </div>
-        </div>
-
-        <!-- PROJECT 2 -->
-        <div class="project-card"
-          onclick="openProjectModal('Heart Attack Risk Prediction', 'Clinical Machine Learning Risk Classification', 'R, Scikit-learn, Random Forest, SVM', 'Classification models trained on 5,000+ patient records using R and Python. Achieved precision-recall trade-off optimization with AUC-ROC evaluation and feature importance interpretability.')">
-          <div>
-            <div class="project-tag-pill">CLINICAL ML</div>
-            <div class="project-title">Heart Attack Risk Prediction</div>
-            <p class="project-desc">Clinical machine learning models (Random Forest, SVM) for high-accuracy cardiovascular risk assessment.</p>
-          </div>
-          <div class="project-footer">
-            <div class="tag-cloud"><span class="tag">R</span><span class="tag">Scikit-learn</span><span class="tag">SVM</span></div>
-            <span class="project-link-action">View Details →</span>
-          </div>
-        </div>
-
-        <!-- PROJECT 3 -->
-        <div class="project-card"
-          onclick="openProjectModal('Shopping Mall Sales Dashboard', 'End-to-End Business Intelligence Pipeline', 'Power BI, Pandas, DAX, Excel', 'Transformed raw retail transactional datasets with Pandas and built Power BI dashboards. Authored complex DAX measures for YoY revenue growth, footfall trends, and basket size filtering.')">
-          <div>
-            <div class="project-tag-pill">BUSINESS INTELLIGENCE</div>
-            <div class="project-title">Shopping Mall Sales Dashboard</div>
-            <p class="project-desc">End-to-end BI pipeline with Pandas ETL and interactive Power BI drill-through visualizations.</p>
-          </div>
-          <div class="project-footer">
-            <div class="tag-cloud"><span class="tag">Power BI</span><span class="tag">Pandas</span><span class="tag">DAX</span></div>
-            <span class="project-link-action">View Details →</span>
-          </div>
-        </div>
-
-        <!-- PROJECT 4 -->
-        <div class="project-card"
-          onclick="openProjectModal('Mobile Price Prediction System', 'Multi-Class Hardware Tier Classification', 'Python, Scikit-learn, Feature Engineering', 'Predicts smartphone price tier based on hardware specifications. Evaluated KNN, Decision Trees, and Random Forest classifiers. Achieved 92% classification accuracy.')">
-          <div>
-            <div class="project-tag-pill">PREDICTIVE ANALYTICS</div>
-            <div class="project-title">Mobile Price Prediction System</div>
-            <p class="project-desc">Multi-class classification pipeline predicting hardware price tiers with 92% model precision.</p>
-          </div>
-          <div class="project-footer">
-            <div class="tag-cloud"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">ML</span></div>
-            <span class="project-link-action">View Details →</span>
-          </div>
-        </div>
-
-        <!-- PROJECT 5 -->
-        <div class="project-card"
-          onclick="openProjectModal('PakWheels Vehicle Market Analysis', 'Automotive Resale Price Regression Modeling', 'Python, Pandas, Regression, Power BI', 'Scraped and analyzed 10,000+ vehicle market listings. Applied multivariate regression modeling to quantify resale value impact factors (mileage, brand, manufacture year).')">
-          <div>
-            <div class="project-tag-pill">MARKET RESEARCH</div>
-            <div class="project-title">PakWheels Market Analysis</div>
-            <p class="project-desc">Web scraping & regression modeling on 10,000+ vehicle listings to analyze resale value influencers.</p>
-          </div>
-          <div class="project-footer">
-            <div class="tag-cloud"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Power BI</span></div>
-            <span class="project-link-action">View Details →</span>
-          </div>
-        </div>
-
-        <!-- PROJECT 6 -->
-        <div class="project-card"
-          onclick="openProjectModal('Retail Store Sales Analysis', 'EDA & Revenue Time-Series Forecasting', 'Python, Pandas, Matplotlib, Seaborn', 'Executed comprehensive EDA pipeline with time-series decomposition, outlier detection, and revenue forecasting models for retail decision making.')">
-          <div>
-            <div class="project-tag-pill">TIME-SERIES FORECASTING</div>
-            <div class="project-title">Retail Store Sales Analysis</div>
-            <p class="project-desc">Full EDA pipeline with time-series decomposition and revenue forecasting regression models.</p>
-          </div>
-          <div class="project-footer">
-            <div class="tag-cloud"><span class="tag">Python</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div>
-            <span class="project-link-action">View Details →</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 05: EDUCATION & CERTS -->
-  <section id="education">
-    <div class="section-container">
-      <div class="section-header">
-        <div class="section-tag">05 · QUALIFICATIONS</div>
-        <h2 class="section-title">Education & Certifications</h2>
-      </div>
-
-      <div class="edu-cert-grid">
-        <div class="edu-card">
-          <div class="edu-degree">BS Data Science</div>
-          <div class="edu-school">COMSATS University Islamabad</div>
-          <div class="edu-period">FEB 2023 – EXPECTED 2027 · 7TH SEMESTER</div>
-          <div class="tag-cloud">
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Deep Learning & ANN</span>
-            <span class="tag">Data Mining</span>
-            <span class="tag">Statistical Methods</span>
-            <span class="tag">Data Warehousing</span>
-            <span class="tag">Big Data Analytics</span>
-            <span class="tag">Business Intelligence</span>
-          </div>
-        </div>
-
-        <div class="cert-list">
-          <div class="cert-item">
-            <div>
-              <div class="cert-name">Machine Learning with Python</div>
-              <div class="cert-issuer">IBM · Coursera · Jul 2025</div>
+        <div class="hero-bottom-bar">
+          <div class="hero-bio-wrap">
+            <p class="hero-bio">
+              SHEHRYAR AHMAD KHALIL — DATA SCIENTIST &amp; ML ENGINEER IN ISLAMABAD. BUILDING PREDICTIVE MODELS, SQL
+              WAREHOUSES, AND AUTOMATED ANALYTICS PIPELINES.
+            </p>
+            <div class="hero-pills">
+              <a href="https://github.com/Shehrya670" target="_blank" rel="noopener noreferrer" class="pill-link">GITHUB
+                ↗</a>
+              <a href="https://www.linkedin.com/in/shehryar-ahmad-khalil-883b28267" target="_blank"
+                rel="noopener noreferrer" class="pill-link">LINKEDIN ↗</a>
+              <a href="Shehryar_Ahmad_Khalil_Resume.pdf" download class="pill-link pill-mint">RESUME PDF ↓</a>
             </div>
-            <i class="fa-solid fa-award" style="color:var(--accent);"></i>
           </div>
 
-          <div class="cert-item">
-            <div>
-              <div class="cert-name">Supervised ML: Regression & Classification</div>
-              <div class="cert-issuer">DeepLearning.AI · Stanford · Sep 2025</div>
-            </div>
-            <i class="fa-solid fa-award" style="color:var(--accent);"></i>
-          </div>
-
-          <div class="cert-item">
-            <div>
-              <div class="cert-name">Introduction to RAG (Retrieval Augmented Generation)</div>
-              <div class="cert-issuer">Duke University · Coursera · Aug 2025</div>
-            </div>
-            <i class="fa-solid fa-award" style="color:var(--accent);"></i>
-          </div>
-
-          <div class="cert-item">
-            <div>
-              <div class="cert-name">CCNA: Introduction to Networks</div>
-              <div class="cert-issuer">Cisco Networking Academy · Dec 2024</div>
-            </div>
-            <i class="fa-solid fa-award" style="color:var(--accent);"></i>
-          </div>
-
-          <div class="cert-item">
-            <div>
-              <div class="cert-name">AWS Concepts & Cloud Computing</div>
-              <div class="cert-issuer">DataCamp · Feb 2025</div>
-            </div>
-            <i class="fa-solid fa-award" style="color:var(--accent);"></i>
-          </div>
-
-          <div class="cert-item">
-            <div>
-              <div class="cert-name">Mastering Power BI: Data Insights</div>
-              <div class="cert-issuer">Microsoft Learn Student Ambassadors</div>
-            </div>
-            <i class="fa-solid fa-award" style="color:var(--accent);"></i>
-          </div>
+          <a href="#projects" class="cta-pair">
+            <span class="cta-primary chamfer-btn-main">VIEW ALL PROJECTS</span>
+            <span class="cta-plus chamfer-btn-plus">+</span>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 06: LEADERSHIP -->
-  <section id="leadership">
-    <div class="section-container">
-      <div class="section-header">
-        <div class="section-tag">06 · COMMUNITY</div>
-        <h2 class="section-title">Leadership & Engagement</h2>
-      </div>
+    <!-- ====================================================================
+         SECTION 2: ABOUT (#about)
+         ==================================================================== -->
+    <section class="about-section" id="about">
+      <div class="obsidian-shell">
+        <div class="grid-4 about-clean-grid">
+          <div class="col-span-1">
+            <span class="section-pill">ABOUT</span>
+          </div>
 
-      <div class="lead-grid">
-        <div class="lead-card">
-          <div class="lead-title">TEDx CUI 2024</div>
-          <div class="lead-org">Event Management Team Lead</div>
-          <div class="lead-desc">Coordinated academic tech conference with 800+ attendees. Developed tracking systems
-            for attendee feedback and logistics.</div>
-        </div>
+          <div class="col-span-3 about-clean-body">
+            <h2 class="about-headline reveal-up">
+              BUILDING INTELLIGENT<br>DATA &amp; AI SYSTEMS.
+            </h2>
 
-        <div class="lead-card">
-          <div class="lead-title">PSYWSC 2023</div>
-          <div class="lead-org">Event Management Team Member</div>
-          <div class="lead-desc">Managed operations and logistics reporting for a major university tech event.</div>
-        </div>
-
-        <div class="lead-card">
-          <div class="lead-title">Professional Societies</div>
-          <div class="lead-org">IEEE · Data Science Society · GDG</div>
-          <div class="lead-desc">Active member of IEEE Computer Society, Data Science Society, and Google Developer Group.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 07: CONTACT HUB -->
-  <section id="contact">
-    <div class="section-container">
-      <div class="section-header" style="text-align:center; max-width:700px; margin:0 auto 56px;">
-        <div class="section-tag">07 · GET IN TOUCH</div>
-        <h2 class="section-title">Let's Build Something <em>Extraordinary</em></h2>
-        <p style="color:var(--text-secondary); margin-top:12px; font-size:16px;">
-          Available for Data Science & ML Engineer opportunities, AI research, and analytics consulting.
-        </p>
-      </div>
-
-      <div class="contact-card-grid">
-        <!-- LEFT COLUMN: DIRECT CONTACT CHANNELS & INFO -->
-        <div class="contact-info-card">
-          <div>
-            <div class="avail-badge">
-              <span class="status-dot"></span>
-              <span>OPEN TO NEW OPPORTUNITIES</span>
-            </div>
-
-            <h3 style="font-size:22px; font-weight:800; margin-bottom:12px; color:var(--text-primary);">Direct Communication</h3>
-            <p style="color:var(--text-secondary); font-size:14px; margin-bottom:28px; line-height:1.7;">
-              Reach out via email, phone, or connect through social channels. I usually respond within 24 hours.
+            <p class="about-lead reveal-up">
+              I'm Shehryar Ahmad Khalil, a Data Science &amp; ML Engineer at COMSATS University Islamabad — focused on
+              machine learning pipelines, SQL data warehousing, and real-world AI products.
             </p>
 
-            <div class="contact-channel-list">
-              <!-- Email Channel -->
-              <div class="channel-box">
-                <div class="channel-icon"><i class="fa-regular fa-envelope"></i></div>
-                <div class="channel-details">
-                  <span class="channel-lbl">EMAIL ADDRESS</span>
-                  <a href="mailto:shehryarahmadkhalil055@gmail.com" class="channel-val">shehryarahmadkhalil055@gmail.com</a>
-                </div>
-                <button class="btn-copy-chip" onclick="copyEmail()" title="Copy Email">Copy 📋</button>
+            <div class="about-stats-row reveal-up">
+              <div class="about-stat">
+                <span class="about-stat-num">14</span>
+                <span class="about-stat-lbl">Projects Shipped</span>
               </div>
-
-              <!-- Phone / WhatsApp Channel -->
-              <div class="channel-box">
-                <div class="channel-icon"><i class="fa-brands fa-whatsapp"></i></div>
-                <div class="channel-details">
-                  <span class="channel-lbl">PHONE / WHATSAPP</span>
-                  <a href="tel:+923209389299" class="channel-val">+92 320 9389299</a>
-                </div>
+              <div class="about-stat">
+                <span class="about-stat-num">02</span>
+                <span class="about-stat-lbl">Industry Internships</span>
               </div>
-
-              <!-- Location Channel -->
-              <div class="channel-box">
-                <div class="channel-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div class="channel-details">
-                  <span class="channel-lbl">LOCATION</span>
-                  <span class="channel-val">Islamabad, Pakistan 🇵🇰</span>
-                </div>
+              <div class="about-stat">
+                <span class="about-stat-num">08+</span>
+                <span class="about-stat-lbl">Certifications</span>
               </div>
             </div>
+
+            <div class="reveal-up">
+              <a href="#capabilities" class="cta-pair">
+                <span class="cta-primary chamfer-btn-main">EXPLORE CAPABILITIES</span>
+                <span class="cta-plus chamfer-btn-plus">+</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: CAPABILITIES / SERVICES (#capabilities)
+         ==================================================================== -->
+    <section class="capabilities-section" id="capabilities">
+      <div class="ambient-glow" style="top:-120px; left:-180px;" aria-hidden="true"></div>
+
+      <div class="obsidian-shell">
+        <div class="grid-4 section-header-grid">
+          <div class="col-span-2">
+            <div style="margin-bottom:18px;">
+              <span class="section-pill">CAPABILITIES</span>
+            </div>
+            <h2 class="section-heading">INTELLIGENCE<br>ENGINEERED.</h2>
           </div>
 
-          <div class="social-connect-bar">
-            <a href="https://www.linkedin.com/in/shehryar-ahmad-khalil-883b28267" target="_blank" class="social-pill-btn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
-            <a href="https://github.com/Shehrya670" target="_blank" class="social-pill-btn"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="Shehryar_Ahmad_Khalil_Resume.pdf" download class="social-pill-btn"><i class="fa-solid fa-download"></i> Resume</a>
+          <div class="col-start-3 col-span-2">
+            <p class="section-subcopy">
+              From raw multi-source ingestion to validated machine learning models, interactive dashboards, and
+              containerized deployment — engineered end to end.
+            </p>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: INTERACTIVE MESSAGE FORM -->
-        <div class="contact-form-card">
-          <div>
-            <h3 style="font-size:22px; font-weight:800; margin-bottom:8px; color:var(--text-primary);">Send a Message</h3>
-            <p style="color:var(--text-secondary); font-size:13.5px; margin-bottom:24px;">Fill out the form below to initiate a conversation directly.</p>
+        <div class="capabilities-grid">
+          <!-- 01 -->
+          <article class="service-card chamfer-tl-br">
+            <div>
+              <div class="service-card-top">
+                <span class="service-index">01</span>
+                <span class="service-cat">ML / AI</span>
+              </div>
+              <h3 class="service-title">Machine Learning &amp; Predictive AI</h3>
+              <p class="service-desc">
+                End-to-end classification, regression, and NLP pipelines with leakage-free feature engineering,
+                ROC-AUC/PR-AUC tuning, and serialized model serving.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="mini-tag">Python</span>
+              <span class="mini-tag">Scikit-Learn</span>
+              <span class="mini-tag">LightGBM</span>
+              <span class="mini-tag">XGBoost</span>
+              <span class="mini-tag">TensorFlow</span>
+            </div>
+          </article>
 
-            <form id="contactForm" onsubmit="handleContactSubmit(event)">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="contactName">YOUR NAME</label>
-                  <input type="text" id="contactName" class="form-input" placeholder="John Doe" required>
+          <!-- 02 -->
+          <article class="service-card chamfer-tl-br">
+            <div>
+              <div class="service-card-top">
+                <span class="service-index">02</span>
+                <span class="service-cat">DATA / SQL</span>
+              </div>
+              <h3 class="service-title">Data Warehousing &amp; ETL Pipelines</h3>
+              <p class="service-desc">
+                Medallion (Bronze → Silver → Gold) PostgreSQL architectures, Star Schema modeling, automated Python ETL
+                jobs, and enterprise Odoo ERP integration.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="mini-tag">PostgreSQL</span>
+              <span class="mini-tag">PL/pgSQL</span>
+              <span class="mini-tag">Star Schema</span>
+              <span class="mini-tag">ETL</span>
+              <span class="mini-tag">Odoo ERP</span>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="service-card chamfer-tl-br">
+            <div>
+              <div class="service-card-top">
+                <span class="service-index">03</span>
+                <span class="service-cat">BI / VISUALS</span>
+              </div>
+              <h3 class="service-title">Business Intelligence &amp; Analytics</h3>
+              <p class="service-desc">
+                Executive Power BI dashboards with DAX KPIs, bespoke D3.js v7 interactive SVG visualization engines,
+                statistical KDE analysis, and stakeholder reporting.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="mini-tag">Power BI</span>
+              <span class="mini-tag">DAX</span>
+              <span class="mini-tag">D3.js v7</span>
+              <span class="mini-tag">Tableau</span>
+              <span class="mini-tag">Plotly</span>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="service-card chamfer-tl-br">
+            <div>
+              <div class="service-card-top">
+                <span class="service-index">04</span>
+                <span class="service-cat">WEB / DEVOPS</span>
+              </div>
+              <h3 class="service-title">Full-Stack Apps &amp; CI/CD Systems</h3>
+              <p class="service-desc">
+                Production Flask ML APIs, React + Node.js web platforms, Dockerized cloud stacks on AWS EC2, Jenkins
+                CI/CD pipelines, and automated Selenium QA suites.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="mini-tag">React</span>
+              <span class="mini-tag">Flask</span>
+              <span class="mini-tag">Docker</span>
+              <span class="mini-tag">Jenkins</span>
+              <span class="mini-tag">AWS EC2</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: SELECTED PROJECTS (#projects) — ZIG-ZAG EDITORIAL SHOWCASE
+         ==================================================================== -->
+    <section class="projects-section" id="projects">
+      <div class="projects-marquee-wrap" aria-hidden="true">
+        <div class="projects-marquee" id="projectsMarquee">PROJECTS SHIPPED · PROJECTS SHIPPED · PROJECTS SHIPPED</div>
+      </div>
+
+      <div class="obsidian-shell">
+        <div class="grid-4 section-header-grid">
+          <div class="col-span-1">
+            <span class="section-pill">CASE STUDY</span>
+          </div>
+          <div class="col-span-2">
+            <h2 class="section-heading">MY PROJECTS</h2>
+          </div>
+          <div class="col-span-1">
+            <p class="section-subcopy">
+              Selected repositories from GitHub — live deployments where hosted, with direct repository links for
+              open-source ML &amp; SQL systems.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-tab active" data-filter="all">ALL (14)</button>
+          <button type="button" class="filter-tab" data-filter="ml">MACHINE LEARNING</button>
+          <button type="button" class="filter-tab" data-filter="data">DATA &amp; BI</button>
+          <button type="button" class="filter-tab" data-filter="fullstack">FULL-STACK &amp; DEVOPS</button>
+        </div>
+
+        <!-- Asymmetric Alternating Zig-Zag Grid (populated by script.js) -->
+        <div class="projects-zigzag" id="projectsZigzag"></div>
+
+        <div class="projects-bottom-cta">
+          <a href="#contact" class="cta-pair">
+            <span class="cta-primary chamfer-btn-main">START A PROJECT</span>
+            <span class="cta-plus chamfer-btn-plus">+</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: BUILD BREAKDOWN — EXPERIENCE, EDUCATION & FOOTPRINT BENTO
+         ==================================================================== -->
+    <section class="bento-section" id="experience">
+      <div class="obsidian-shell">
+        <div class="grid-4 section-header-grid">
+          <div class="col-span-1">
+            <span class="section-pill">BUILD BREAKDOWN</span>
+          </div>
+          <div class="col-span-2">
+            <h2 class="section-heading">IMPACT &amp;<br>VELOCITY</h2>
+          </div>
+          <div class="col-span-1">
+            <p class="section-subcopy">
+              Real industry data engineering experience paired with strong academic foundations and verified ML/Cloud
+              certifications.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Left Card: Track Toggle (Experience vs Education) -->
+          <div class="bento-card chamfer-tl-br">
+            <div>
+              <div class="bento-top-row">
+                <div>
+                  <div class="bento-big-metric" id="bentoMetric">5 Months · 2 Roles</div>
+                  <div class="bento-metric-sub" id="bentoSub">Industry Track · Decimal Solutions &amp; Qaswa Industries
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="contactEmail">YOUR EMAIL</label>
-                  <input type="email" id="contactEmail" class="form-input" placeholder="john@example.com" required>
+
+                <div class="track-toggle-wrap">
+                  <span class="track-toggle-label">EDU</span>
+                  <button type="button" class="switch-btn" id="trackSwitch" role="switch" aria-checked="false"
+                    aria-label="Toggle between Industry Experience and Academic Foundation">
+                    <span class="switch-knob"></span>
+                  </button>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="contactSubject">SUBJECT / INQUIRY TYPE</label>
-                <input type="text" id="contactSubject" class="form-input" placeholder="Data Science Role / ML Project Inquiry" required>
+              <h3 class="bento-title" id="bentoTitle">Data Science &amp; Python ERP Internships</h3>
+              <p class="bento-desc" id="bentoDesc"></p>
+
+              <div class="bento-divider"></div>
+
+              <div id="bentoContentBody"></div>
+            </div>
+          </div>
+
+          <!-- Right Card: System Footprint Chart / Certifications Toggle -->
+          <div class="bento-card chamfer-tl-br">
+            <div>
+              <div class="segmented-control" role="tablist">
+                <button type="button" class="seg-btn active" data-mode="footprint">SYSTEM FOOTPRINT</button>
+                <button type="button" class="seg-btn" data-mode="certs">CERTIFICATIONS (08)</button>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="contactMessage">YOUR MESSAGE</label>
-                <textarea id="contactMessage" class="form-input form-textarea" rows="4" placeholder="Hello Shehryar, I would like to discuss..." required></textarea>
+              <!-- View 1: Grouped Bar Chart -->
+              <div id="footprintChartView">
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot white"></span> ML / SQL Core Depth</span>
+                  <span class="legend-item"><span class="legend-dot mint"></span> API, UI &amp; Pipeline Surface</span>
+                </div>
+
+                <div class="footprint-chart" id="footprintChartBars"></div>
               </div>
 
-              <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:16px;">
-                <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+              <!-- View 2: Certifications List -->
+              <div id="certsBentoView" class="certs-bento-list" style="display:none;"></div>
+            </div>
+
+            <a href="#contact" class="cta-pair full-width">
+              <span class="cta-primary chamfer-btn-main">START A PROJECT</span>
+              <span class="cta-plus chamfer-btn-plus">+</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: FAQ (CLARITY BEFORE STARTING)
+         ==================================================================== -->
+    <section class="faq-section" id="faq">
+      <div class="obsidian-shell">
+        <div class="faq-grid">
+          <div class="faq-sticky">
+            <div style="margin-bottom:18px;">
+              <span class="section-pill">FAQ</span>
+            </div>
+            <h2 class="section-heading">CLARITY<br>BEFORE<br>STARTING</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span class="faq-q">WHAT ROLES &amp; COLLABORATIONS ARE YOU OPEN TO?</span>
+                <span class="faq-icon">+</span>
               </button>
-            </form>
+              <div class="faq-panel">
+                <p class="faq-answer">
+                  I am actively open to Data Science, Machine Learning Engineering, Data Analyst, and Analytics
+                  Engineering roles — including internships, graduate roles, freelance BI/ML builds, and applied AI
+                  research collaborations (remote or Islamabad/Rawalpindi on-site).
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span class="faq-q">WHAT IS YOUR CORE MACHINE LEARNING &amp; DATA STACK?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer">
+                  Python, SQL (PostgreSQL / PLpgSQL), and R on the language layer; Scikit-learn, LightGBM, XGBoost,
+                  CatBoost, and TensorFlow for modeling; Pandas, NumPy, and Medallion ETL for engineering; and Power BI
+                  (DAX), D3.js v7, Tableau, and Plotly for visualization.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span class="faq-q">DO YOU DEPLOY MODELS BEYOND JUPYTER NOTEBOOKS?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer">
+                  Yes. Projects like FraudShield and ZameenPredict wrap trained pipelines in serialized joblib/pickle
+                  artifacts served through Flask REST APIs with Pydantic input validation and pytest suites, while
+                  Auto-Lens ships via Docker Compose, Jenkins CI/CD, and AWS EC2.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span class="faq-q">HOW DO YOU APPROACH DATA WAREHOUSING &amp; BI PROJECTS?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer">
+                  I structure raw ERP/CRM or transactional exports into clean Bronze → Silver → Gold layers using Star
+                  Schema fact and dimension tables, verify data quality with SQL assertions, and connect executive KPI
+                  dashboards in Power BI or custom D3.js interfaces.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger">
+                <span class="faq-q">HOW FAST CAN WE GET STARTED ON A PROJECT OR INTERVIEW?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer">
+                  Reach out via email or the brief form below — I typically respond within 24 hours with availability,
+                  relevant code walkthroughs, or a clear milestone plan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: DEEP DIVE (ENGINEERING IN PRACTICE.)
+         ==================================================================== -->
+    <section class="deepdive-section" id="deepdive">
+      <div class="ambient-glow" style="top:-80px; left:-160px;" aria-hidden="true"></div>
+
+      <div class="obsidian-shell">
+        <div class="grid-4 section-header-grid">
+          <div class="col-span-1">
+            <span class="section-pill">DEEP DIVE</span>
+          </div>
+          <div class="col-span-2">
+            <h2 class="section-heading">ENGINEERING<br>IN PRACTICE.</h2>
+          </div>
+          <div class="col-span-1">
+            <p class="section-subcopy">
+              A closer look at architecture decisions, pipeline reliability, and measurable outcomes across flagship
+              builds.
+            </p>
+          </div>
+        </div>
+
+        <div class="deepdive-grid">
+          <!-- Left Featured Spotlight with Signature Solid White Chamfered Box -->
+          <article class="spotlight-card" data-deepdive-id="lumina-fyp">
+            <div class="spotlight-visual chamfer-br">
+              <img src="images/projects/lumina-fyp.jpg" alt="Lumina AI Career & Learning Platform"
+                class="project-thumb-img">
+            </div>
+
+            <div class="spotlight-white-box chamfer-tl-br">
+              <h3 class="spotlight-white-title">LUMINA — AI CAREER &amp; LEARNING PLATFORM (FYP)</h3>
+              <p class="spotlight-white-desc">
+                Live 6-stage AI career readiness platform built with Next.js 16, PostgreSQL, Drizzle ORM, Qwen 2.5 3B on
+                Modal vLLM &amp; Groq, and Google Gemini — matching learners across 894 ESCO/O*NET roles with adaptive
+                gap radar and verified proof.
+              </p>
+              <a href="https://lumina-v2-coral.vercel.app/" target="_blank" rel="noopener noreferrer"
+                onclick="event.stopPropagation()"
+                style="display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--bg); border-bottom:1.5px solid var(--bg); padding-bottom:2px;">
+                LAUNCH LIVE PLATFORM ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Right 3 Stacked Deep-Dive Rows -->
+          <div class="deepdive-rows">
+            <article class="deepdive-row" data-deepdive-id="sql-warehouse">
+              <div class="deepdive-thumb" style="padding:0; overflow:hidden;">
+                <img src="images/projects/sql-warehouse.jpg" alt="Advance SQL Data Warehouse"
+                  class="deepdive-thumb-img">
+              </div>
+              <div>
+                <h3 class="deepdive-row-title">ADVANCE SQL DATA WAREHOUSE</h3>
+                <p class="deepdive-row-desc">
+                  End-to-end PostgreSQL Medallion pipeline transforming raw ERP &amp; CRM exports into Star Schema
+                  fact/dimension tables for customer and product KPI reporting.
+                </p>
+              </div>
+            </article>
+
+            <article class="deepdive-row" data-deepdive-id="fraudshield">
+              <div class="deepdive-thumb" style="padding:0; overflow:hidden;">
+                <img src="images/projects/fraudshield.jpg" alt="FraudShield Mobile Detection"
+                  class="deepdive-thumb-img">
+              </div>
+              <div>
+                <h3 class="deepdive-row-title">FRAUDSHIELD MOBILE DETECTION</h3>
+                <p class="deepdive-row-desc">
+                  Zero-leakage LightGBM fraud classifier on PaySim transactions with time-ordered splits,
+                  validation-tuned thresholds, and a validated Flask inference API.
+                </p>
+              </div>
+            </article>
+
+            <article class="deepdive-row" data-deepdive-id="ecommerce-analytics">
+              <div class="deepdive-thumb" style="padding:0; overflow:hidden;">
+                <img src="images/projects/ecommerce-analytics.jpg" alt="E-Commerce D3.js Analytics"
+                  class="deepdive-thumb-img">
+              </div>
+              <div>
+                <h3 class="deepdive-row-title">E-COMMERCE D3.JS ANALYTICS</h3>
+                <p class="deepdive-row-desc">
+                  Interactive D3.js v7 visualization engine over 3,900 transactions with synchronized multi-dimensional
+                  filters, Normal Q-Q/KDE plots, and live K-Means clustering.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8: CONTACT (#contact)
+         ==================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="obsidian-shell">
+        <div class="contact-grid">
+          <div>
+            <div style="margin-bottom:18px;">
+              <span class="section-pill">CONTACT</span>
+            </div>
+            <h2 class="section-heading" style="margin-bottom:20px;">START YOUR<br>PROJECT</h2>
+            <p class="section-subcopy">
+              Have a data science role, ML engineering challenge, or analytics dashboard in mind? Reach out directly or
+              drop a brief.
+            </p>
+
+            <div class="contact-buttons">
+              <button type="button" class="pill-link" id="copyEmailBtn" title="Copy email address">
+                sakhalil055@gmail.com ⧉
+              </button>
+              <a href="tel:+923209389299" class="pill-link">+92 320 9389299</a>
+              <a href="https://github.com/Shehrya670" target="_blank" rel="noopener noreferrer" class="pill-link">GITHUB
+                ↗</a>
+              <a href="https://www.linkedin.com/in/shehryar-ahmad-khalil-883b28267" target="_blank"
+                rel="noopener noreferrer" class="pill-link">LINKEDIN ↗</a>
+              <a href="Shehryar_Ahmad_Khalil_Resume.pdf" download class="pill-link pill-mint">RESUME PDF ↓</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="underline-field">
+              <label for="contactName">NAME</label>
+              <input type="text" id="contactName" placeholder="Your full name" required>
+            </div>
+
+            <div class="underline-field">
+              <label for="contactEmail">EMAIL</label>
+              <input type="email" id="contactEmail" placeholder="you@company.com" required>
+            </div>
+
+            <div class="underline-field">
+              <label for="contactBrief">PROJECT BRIEF</label>
+              <textarea id="contactBrief" placeholder="Tell me about the role, dataset, or system you want to build..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="cta-pair full-width" style="background:none; border:none; padding:0;">
+              <span class="cta-primary chamfer-btn-main">SEND MESSAGE TO SHEHRYAR</span>
+              <span class="cta-plus chamfer-btn-plus">+</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER + SIGNATURE MINT LIVE-CLOCK CARD + GIANT WORDMARK
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="obsidian-shell">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-col-title">FEATURED LINKS</div>
+          <ul class="footer-links">
+            <li><a href="https://lumina-v2-coral.vercel.app/" target="_blank" rel="noopener noreferrer">Lumina FYP
+                (Live) ↗</a></li>
+            <li><a href="https://weather-dashboard-mu-one.vercel.app" target="_blank" rel="noopener noreferrer">Weather
+                Dashboard (Live) ↗</a></li>
+            <li><a href="https://github.com/Shehrya670/Auto-lensW" target="_blank" rel="noopener noreferrer">Auto-Lens
+                CI/CD ↗</a></li>
+            <li><a href="https://github.com/Shehrya670/Advance-SQL-Data-Warehouse-Analytics" target="_blank"
+                rel="noopener noreferrer">SQL Data Warehouse ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">SECTIONS</div>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Impact &amp; Velocity</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PROFILES &amp; CV</div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Shehrya670" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/shehryar-ahmad-khalil-883b28267" target="_blank"
+                rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="Shehryar_Ahmad_Khalil_Resume.pdf" download class="mint-link">Resume (PDF) ↓</a></li>
+          </ul>
+        </div>
+
+        <div class="mint-clock-card chamfer-tl-br">
+          <div>
+            <div class="clock-city">ISLAMABAD</div>
+            <div class="clock-time" id="islamabadClock">--:--:-- PKT</div>
+          </div>
+          <div class="clock-meta">
+            sakhalil055@gmail.com<br>
+            Islamabad, Pakistan
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div>© 2026 <span>Shehryar Ahmad Khalil</span> · Data Scientist</div>
-    <div>Islamabad, Pakistan 🇵🇰</div>
+    <div class="footer-giant-wordmark" aria-hidden="true">shehryar khalil</div>
   </footer>
 
-  <!-- PROJECT MODAL OVERLAY -->
-  <div class="modal-overlay" id="projectModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeProjectModal()">&times;</button>
-      <h3 id="modalTitle" style="font-size:22px; margin-bottom:6px; font-weight:700;">Project Title</h3>
-      <div id="modalSub" style="font-family:'JetBrains Mono'; font-size:12px; color:var(--accent); margin-bottom:20px; text-transform:uppercase;">Subtitle</div>
-      <p id="modalBody" style="font-size:14px; color:var(--text-secondary); line-height:1.8; margin-bottom:24px;">Body text goes here...</p>
-      <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--text-primary); margin-bottom:12px; font-weight:600;">TECH STACK & LIBRARIES:</div>
-      <div class="tag-cloud" id="modalTags" style="margin-bottom:28px;"></div>
-      <a href="https://github.com/Shehrya670" target="_blank" class="btn-primary">Explore Repository on GitHub →</a>
+  <!-- ====================================================================
+       COMMAND PALETTE MODAL (⌘K)
+       ==================================================================== -->
+  <div class="overlay-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Project Index">
+    <div class="cmd-dialog">
+      <div class="cmd-search-bar">
+        <span style="font-family:var(--font-mono); color:var(--mint); font-size:13px;">&gt;_</span>
+        <input type="text" id="cmdInput" placeholder="Search projects, ML stacks, SQL, Docker..." autocomplete="off">
+        <span class="keycap">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span>↑↓ NAVIGATE</span>
+        <span>↵ OPEN ARCHITECTURE &amp; SPECS</span>
+      </div>
     </div>
   </div>
 
-  <!-- JAVASCRIPT ENGINE -->
-  <script>
-    // LIGHT / DARK THEME ENGINE
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeIcon');
-    let currentTheme = localStorage.getItem('theme') || 'dark';
+  <!-- ====================================================================
+       PROJECT DETAIL MODAL
+       ==================================================================== -->
+  <div class="overlay-backdrop" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-label="Project Details">
+    <div class="project-dialog chamfer-tl-br">
+      <button type="button" class="modal-close-btn" id="projectModalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-kicker" id="modalKicker">01 · CATEGORY</div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <div class="modal-visual-box" id="modalVisualBox"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <ul class="plus-list modal-highlights" id="modalHighlights"></ul>
+      <div class="modal-stack-row" id="modalStack"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
 
-    function applyTheme(theme) {
-      if (theme === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeIcon.className = 'fa-regular fa-moon';
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-        themeIcon.className = 'fa-regular fa-sun';
-      }
-      localStorage.setItem('theme', theme);
-    }
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    applyTheme(currentTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-      applyTheme(currentTheme);
-    });
-
-    // MOBILE HAMBURGER MENU
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    if (menuToggle && navLinks) {
-      menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('active');
-        navLinks.classList.toggle('active');
-      });
-      navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        navLinks.classList.remove('active');
-      }));
-    }
-
-    // ANIMATED SKILL BARS ON SCROLL
-    const aboutSec = document.getElementById('about');
-    if (aboutSec) {
-      const barObserver = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          document.querySelectorAll('.bar-fill').forEach(bar => {
-            bar.style.width = bar.dataset.width;
-          });
-        }
-      }, { threshold: 0.2 });
-      barObserver.observe(aboutSec);
-    }
-
-    // FILTERABLE SKILLS MATRIX
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const skillCards = document.querySelectorAll('#skillsGrid .skill-card');
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-
-        skillCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    // PROJECT MODAL HANDLER
-    const modal = document.getElementById('projectModal');
-    function openProjectModal(title, sub, stackStr, desc) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalSub').textContent = sub;
-      document.getElementById('modalBody').textContent = desc;
-
-      const tagsContainer = document.getElementById('modalTags');
-      tagsContainer.innerHTML = '';
-      stackStr.split(',').forEach(tag => {
-        const span = document.createElement('span');
-        span.className = 'tag';
-        span.textContent = tag.trim();
-        tagsContainer.appendChild(span);
-      });
-
-      modal.classList.add('active');
-    }
-
-    function closeProjectModal() {
-      modal.classList.remove('active');
-    }
-
-    modal.addEventListener('click', e => {
-      if (e.target === modal) closeProjectModal();
-    });
-
-    // ONE-CLICK COPY EMAIL UTILITY
-    function copyEmail() {
-      navigator.clipboard.writeText('shehryarahmadkhalil055@gmail.com');
-      alert('Email address copied to clipboard! 📋');
-    }
-
-    // INTERACTIVE CONTACT FORM SUBMISSION
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('contactName').value;
-      const email = document.getElementById('contactEmail').value;
-      const subject = document.getElementById('contactSubject').value;
-      const message = document.getElementById('contactMessage').value;
-
-      const mailtoUrl = `mailto:shehryarahmadkhalil055@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
-      window.location.href = mailtoUrl;
-
-      alert(`Thank you, ${name}! Opening your email app to send the message... 🚀`);
-      document.getElementById('contactForm').reset();
-    }
-
-    // PROFILE IMAGE FALLBACK LOADER
-    function tryNextProfileImage(img) {
-      const sources = (img.dataset.srcs || '').split(',').map(s => s.trim()).filter(Boolean);
-      const current = img.getAttribute('src');
-      const idx = sources.indexOf(current);
-      if (sources[idx + 1]) img.src = sources[idx + 1];
-    }
-  </script>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
